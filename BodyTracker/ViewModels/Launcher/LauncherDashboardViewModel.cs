@@ -1,6 +1,7 @@
 ﻿using BodyTracker.Models;
 using BodyTracker.Resources.Languages;
 using BodyTracker.Services;
+using BodyTracker.Services.AI;
 using BodyTracker.Services.SamsungHelath;
 using BodyTracker.State;
 using BodyTracker.Views.windows;
@@ -11,6 +12,7 @@ using System;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace BodyTracker.ViewModels
@@ -174,6 +176,8 @@ namespace BodyTracker.ViewModels
             CommandPersonRowEditEnding = new AsyncRelayCommand<DataGridRowEditEndingEventArgs>(PersonGridRowEditEnding);
 
             _ = InitializeAsync();
+
+            
         }
 
         /// <summary>
@@ -191,6 +195,10 @@ namespace BodyTracker.ViewModels
         /// <returns>A task representing the asynchronous operation, containing a boolean value indicating whether initialization succeeded.</returns>
         public async Task<bool> InitializeAsync()
         {
+
+            var test = await GeminiApi.GetCronometerJsonFromUrlAsync("https://www.zurueckzumursprung.at/produkte/bio-roggenvollkornbrot-aus-der-backbox-500g/");
+
+            MessageBox.Show($"Test: {test}");
             try
             {
                 SelectedPerson = null;

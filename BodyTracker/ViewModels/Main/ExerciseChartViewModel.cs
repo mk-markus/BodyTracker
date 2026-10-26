@@ -379,7 +379,7 @@ namespace BodyTracker.ViewModels.Main
                 data = await databaseService.GetExerciseDashboardSqlAsync(AppState.SelectedPersonId);
                 await ReloadChartAsync();
             }
-            catch(Exception ex) { GeneralInfoMessage = ex.Message; }
+            catch (Exception ex) { GeneralInfoMessage = ex.Message; }
         }
 
         /// <summary>
@@ -438,19 +438,36 @@ namespace BodyTracker.ViewModels.Main
                     firstLoad = false;
                 }
 
-                var source = data
-               .Where(d => d.StartTime >= StartDate &&
-                           d.StartTime <= EndDate)
-               .OrderBy(d => d.StartTime)
-               .ToList();
+               
 
-                var exerciseDuration = ChartTemplateService.CreateExerciseDurationChart(StartDate, EndDate, source, isTrendLineLegendVisible,
+                var source = data
+                    .Where(d => d.StartTime >= StartDate &&
+                            d.StartTime <= EndDate)
+                    .OrderBy(d => d.StartTime)
+                    .ToList();
+
+                var sum = data
+                    .Where(d => d.StartTime >= StartDate &&
+                           d.StartTime <= EndDate)
+                   .OrderBy(d => d.StartTime)
+                   .GroupBy(d => d.StartTime.Date)
+                   .Select(g => new SamsungExerciseDashboardModel
+                   {
+                       StartTime = g.Key,
+                       Calorie = g.Sum(x => x.Calorie ?? 0.0),
+                       Distance = g.Sum(x => x.Distance ?? 0.0),
+                       DurationInMilliSeconds = g.Sum(x => x.DurationInMilliSeconds ?? 0)
+
+                   })
+                   .ToList();
+
+                var exerciseDuration = ChartTemplateService.CreateExerciseDurationChart(StartDate, EndDate, sum, isTrendLineLegendVisible,
                     strokeThickness, geometrySize, LoessFraction, ShowDuration, ShowDurationTrend);
 
-                var caloriesResult = ChartTemplateService.CreateExerciseCaloriesChart(StartDate, EndDate, source, isTrendLineLegendVisible,
+                var caloriesResult = ChartTemplateService.CreateExerciseCaloriesChart(StartDate, EndDate, sum, isTrendLineLegendVisible,
                     strokeThickness, geometrySize, LoessFraction, ShowCalories, ShowCaloriesTrend);
 
-                var distanceResult = ChartTemplateService.CreateExerciseDistanceChart(StartDate, EndDate, source, isTrendLineLegendVisible,
+                var distanceResult = ChartTemplateService.CreateExerciseDistanceChart(StartDate, EndDate, sum, isTrendLineLegendVisible,
                     strokeThickness, geometrySize, LoessFraction, ShowDistance, ShowDistanceTrend);
 
                 var exerciseHeartRate = ChartTemplateService.CreateExerciseHeartRateChart(StartDate, EndDate, source, isTrendLineLegendVisible,

@@ -27,8 +27,8 @@ public static class ChartSeriesBuilder
         foreach (var config in definitions)
         {
             var points = source
-                .Where(x => config.ValueSelector(x).HasValue)
-                .Select(x => new DateTimePoint(config.DateSelector(x), config.ValueSelector(x)!.Value)).ToArray();
+                .Where(x => config.ValueSelector(x)!.HasValue)
+                .Select(x => new DateTimePoint(config.DateSelector(x), config.ValueSelector(x))).ToArray();
 
             if (config.IsVisible)
             {
@@ -82,7 +82,7 @@ public static class ChartSeriesBuilder
             if (!config.IsVisible) continue;
 
             var points = sourceArray
-                .Select((x, index) => new ObservablePoint((double)index, config.ValueSelector(x) ?? 0))
+                .Select((x, index) => new ObservablePoint((double)index, (double)config.ValueSelector(x)))
                 .ToArray();
 
             result.Add(ChartServices.CreateNormalColumnSeries(

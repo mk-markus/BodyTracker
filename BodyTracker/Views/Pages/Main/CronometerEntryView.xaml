@@ -1,0 +1,414 @@
+﻿<Page x:Class="BodyTracker.Views.CronometerEntryView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:BodyTracker.Views"
+      xmlns:loc="clr-namespace:BodyTracker.Services.Localization"
+      mc:Ignorable="d" 
+      d:DesignHeight="1200" d:DesignWidth="1000"
+      Title="CronometerEntryPage"
+      Background="Transparent"
+      MinHeight="500"
+      MinWidth="500">
+
+    <!--<ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+        <Border Style="{DynamicResource BorderDashboardCardStyle}" Margin="0">
+            <StackPanel Orientation="Vertical">
+
+                --><!-- ACTIONS BAR --><!--
+                <Border Style="{DynamicResource BorderDashboardCardStyle}" Margin="0,10,0,0">
+                    <StackPanel Orientation="Vertical" HorizontalAlignment="Left">
+                        <TextBlock Text="{loc:Translate TxtCronometerActions}" 
+                                   Style="{DynamicResource TextBlockDashBoardTitle}"/>
+
+                        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center" Orientation="Horizontal" Margin="0,5,0,0">
+                            <Button Content="💾"
+                                    Style="{StaticResource SaveButton}"
+                                    ToolTip="{loc:Translate BtnSaveCronometerToolTip}"
+                                    IsEnabled="{Binding IsFormValid}"
+                                    VerticalAlignment="Center" HorizontalAlignment="Center"
+                                    Width="40" Height="40" FontSize="20" 
+                                    Margin="10,0,0,0" Command="{Binding CommandSaveCronometerData}"/>
+
+                            <Button Content="{loc:Translate BtnImportCronometerJson}"
+                                    ToolTip="{loc:Translate BtnToolTipImportCronometerJson}"
+                                    Style="{StaticResource StandardButton}"
+                                    Padding="5" Height="40"
+                                    VerticalAlignment="Center" HorizontalAlignment="Center"
+                                    Width="Auto" Margin="10,0,10,0" Command="{Binding CommandImportCronometerJson}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                --><!-- MAIN CONTENT GRID --><!--
+                <Grid Margin="0,10,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    --><!-- ROW 1: General Info & Energy + General Macros --><!--
+                    <WrapPanel Grid.Row="0" Orientation="Horizontal">
+
+                        --><!-- General Info & Energy --><!--
+                        <Border Style="{DynamicResource BorderDashboardCardStyle}" Margin="0,10,10,0">
+                            <StackPanel>
+                                <TextBlock Text="{loc:Translate TitleGeneralInformation}" Style="{DynamicResource TextBlockDashBoardTitle}"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Text="{loc:Translate LblDate}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="0"/>
+                                    <DatePicker FontSize="14" FontWeight="Normal" Margin="3" SelectedDate="{Binding EntryDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Grid.Column="1" Grid.Row="0" Grid.ColumnSpan="3"/>
+
+                                    <TextBlock Text="{loc:Translate LblEnergyKcal}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="1"/>
+                                    <TextBox Text="{Binding EnergyKcal, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_kcal}" Grid.Column="1" Grid.Row="1"/>
+
+                                    <TextBlock Text="{loc:Translate LblEnergyKj}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="1"/>
+                                    <TextBox Text="{Binding EnergyKj, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_kj}" Grid.Column="3" Grid.Row="1"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        --><!-- Macronutrients & Carbohydrates --><!--
+                        <Border Style="{DynamicResource BorderDashboardCardStyle}" Margin="0,10,10,0">
+                            <StackPanel>
+                                <TextBlock Text="{loc:Translate TitleMacronutrients}" Style="{DynamicResource TextBlockDashBoardTitle}"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Text="{loc:Translate LblProtein}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="0"/>
+                                    <TextBox Text="{Binding Protein, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="1" Grid.Row="0"/>
+
+                                    <TextBlock Text="{loc:Translate LblCarbs}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="0"/>
+                                    <TextBox Text="{Binding Carbohydrates, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="3" Grid.Row="0"/>
+
+                                    <TextBlock Text="{loc:Translate LblNetCarbs}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="1"/>
+                                    <TextBox Text="{Binding NetCarbs, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="1" Grid.Row="1"/>
+
+                                    <TextBlock Text="{loc:Translate LblFiber}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="1"/>
+                                    <TextBox Text="{Binding Fiber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="3" Grid.Row="1"/>
+
+                                    <TextBlock Text="{loc:Translate LblSugars}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="2"/>
+                                    <TextBox Text="{Binding Sugars, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="1" Grid.Row="2"/>
+
+                                    <TextBlock Text="{loc:Translate LblAddedSugars}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="2"/>
+                                    <TextBox Text="{Binding AddedSugars, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="3" Grid.Row="2"/>
+
+                                    <TextBlock Text="{loc:Translate LblStarch}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="3"/>
+                                    <TextBox Text="{Binding Starch, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="1" Grid.Row="3"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                    </WrapPanel>
+
+                    --><!-- ROW 2: Lipid & Lipids Breakdown --><!--
+                    <WrapPanel Grid.Row="1" Orientation="Horizontal">
+                        <Border Style="{DynamicResource BorderDashboardCardStyle}" Margin="0,10,10,0">
+                            <StackPanel>
+                                <TextBlock Text="{loc:Translate TitleLipids}" Style="{DynamicResource TextBlockDashBoardTitle}"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Text="{loc:Translate LblFatTotal}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="0"/>
+                                    <TextBox Text="{Binding FatTotal, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="1" Grid.Row="0"/>
+
+                                    <TextBlock Text="{loc:Translate LblSaturatedFat}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="0"/>
+                                    <TextBox Text="{Binding SaturatedFat, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="3" Grid.Row="0"/>
+
+                                    <TextBlock Text="{loc:Translate LblMonounsaturatedFat}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="1"/>
+                                    <TextBox Text="{Binding MonounsaturatedFat, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="1" Grid.Row="1"/>
+
+                                    <TextBlock Text="{loc:Translate LblPolyunsaturatedFat}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="1"/>
+                                    <TextBox Text="{Binding PolyunsaturatedFat, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="3" Grid.Row="1"/>
+
+                                    <TextBlock Text="{loc:Translate LblOmega3}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="2"/>
+                                    <TextBox Text="{Binding Omega3, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="1" Grid.Row="2"/>
+
+                                    <TextBlock Text="{loc:Translate LblOmega6}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="2"/>
+                                    <TextBox Text="{Binding Omega6, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="3" Grid.Row="2"/>
+
+                                    <TextBlock Text="{loc:Translate LblTransFat}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="3"/>
+                                    <TextBox Text="{Binding TransFat, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="1" Grid.Row="3"/>
+
+                                    <TextBlock Text="{loc:Translate LblCholesterol}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="3"/>
+                                    <TextBox Text="{Binding Cholesterol, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mg}" Grid.Column="3" Grid.Row="3"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </WrapPanel>
+
+                    --><!-- ROW 3: Vitamins & Minerals --><!--
+                    <WrapPanel Grid.Row="2" Orientation="Horizontal">
+
+                        --><!-- Vitamins --><!--
+                        <Border Style="{DynamicResource BorderDashboardCardStyle}" Margin="0,10,10,0">
+                            <StackPanel>
+                                <TextBlock Text="{loc:Translate TitleVitamins}" Style="{DynamicResource TextBlockDashBoardTitle}"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Text="{loc:Translate LblVitaminA}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="0"/>
+                                    <TextBox Text="{Binding VitaminA, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mcg}" Grid.Column="1" Grid.Row="0"/>
+
+                                    <TextBlock Text="{loc:Translate LblVitaminC}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="0"/>
+                                    <TextBox Text="{Binding VitaminC, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mg}" Grid.Column="3" Grid.Row="0"/>
+
+                                    <TextBlock Text="{loc:Translate LblVitaminD}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="1"/>
+                                    <TextBox Text="{Binding VitaminD, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_IU}" Grid.Column="1" Grid.Row="1"/>
+
+                                    <TextBlock Text="{loc:Translate LblVitaminE}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="1"/>
+                                    <TextBox Text="{Binding VitaminE, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mg}" Grid.Column="3" Grid.Row="1"/>
+
+                                    <TextBlock Text="{loc:Translate LblVitaminK}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="2"/>
+                                    <TextBox Text="{Binding VitaminK, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mcg}" Grid.Column="1" Grid.Row="2"/>
+
+                                    <TextBlock Text="{loc:Translate LblB1Thiamine}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="2"/>
+                                    <TextBox Text="{Binding ThiamineB1, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mg}" Grid.Column="3" Grid.Row="2"/>
+
+                                    <TextBlock Text="{loc:Translate LblB2Riboflavin}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="3"/>
+                                    <TextBox Text="{Binding RiboflavinB2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mg}" Grid.Column="1" Grid.Row="3"/>
+
+                                    <TextBlock Text="{loc:Translate LblB3Niacin}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="3"/>
+                                    <TextBox Text="{Binding NiacinB3, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mg}" Grid.Column="3" Grid.Row="3"/>
+
+                                    <TextBlock Text="{loc:Translate LblB5PantothenicAcid}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="4"/>
+                                    <TextBox Text="{Binding PantothenicAcidB5, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mg}" Grid.Column="1" Grid.Row="4"/>
+
+                                    <TextBlock Text="{loc:Translate LblB6Pyridoxine}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="4"/>
+                                    <TextBox Text="{Binding PyridoxineB6, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mg}" Grid.Column="3" Grid.Row="4"/>
+
+                                    <TextBlock Text="{loc:Translate LblB7Biotin}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="5"/>
+                                    <TextBox Text="{Binding BiotinB7, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mcg}" Grid.Column="1" Grid.Row="5"/>
+
+                                    <TextBlock Text="{loc:Translate LblB9Folate}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="5"/>
+                                    <TextBox Text="{Binding FolateB9, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mcg}" Grid.Column="3" Grid.Row="5"/>
+
+                                    <TextBlock Text="{loc:Translate LblB12Cobalamin}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="6"/>
+                                    <TextBox Text="{Binding CobalaminB12, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mcg}" Grid.Column="1" Grid.Row="6"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        --><!-- Minerals --><!--
+                        <Border Style="{DynamicResource BorderDashboardCardStyle}" Margin="0,10,10,0">
+                            <StackPanel>
+                                <TextBlock Text="{loc:Translate TitleMinerals}" Style="{DynamicResource TextBlockDashBoardTitle}"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Text="{loc:Translate LblCalcium}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="0"/>
+                                    <TextBox Text="{Binding Calcium, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mg}" Grid.Column="1" Grid.Row="0"/>
+
+                                    <TextBlock Text="{loc:Translate LblIron}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="0"/>
+                                    <TextBox Text="{Binding Iron, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mg}" Grid.Column="3" Grid.Row="0"/>
+
+                                    <TextBlock Text="{loc:Translate LblMagnesium}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="1"/>
+                                    <TextBox Text="{Binding Magnesium, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mg}" Grid.Column="1" Grid.Row="1"/>
+
+                                    <TextBlock Text="{loc:Translate LblPhosphorus}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="1"/>
+                                    <TextBox Text="{Binding Phosphorus, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mg}" Grid.Column="3" Grid.Row="1"/>
+
+                                    <TextBlock Text="{loc:Translate LblPotassium}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="2"/>
+                                    <TextBox Text="{Binding Potassium, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mg}" Grid.Column="1" Grid.Row="2"/>
+
+                                    <TextBlock Text="{loc:Translate LblSodium}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="2"/>
+                                    <TextBox Text="{Binding Sodium, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mg}" Grid.Column="3" Grid.Row="2"/>
+
+                                    <TextBlock Text="{loc:Translate LblZinc}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="3"/>
+                                    <TextBox Text="{Binding Zinc, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mg}" Grid.Column="1" Grid.Row="3"/>
+
+                                    <TextBlock Text="{loc:Translate LblCopper}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="3"/>
+                                    <TextBox Text="{Binding Copper, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mg}" Grid.Column="3" Grid.Row="3"/>
+
+                                    <TextBlock Text="{loc:Translate LblManganese}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="4"/>
+                                    <TextBox Text="{Binding Manganese, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mg}" Grid.Column="1" Grid.Row="4"/>
+
+                                    <TextBlock Text="{loc:Translate LblSelenium}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="4"/>
+                                    <TextBox Text="{Binding Selenium, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mcg}" Grid.Column="3" Grid.Row="4"/>
+
+                                    <TextBlock Text="{loc:Translate LblIodine}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="5"/>
+                                    <TextBox Text="{Binding Iodine, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mcg}" Grid.Column="1" Grid.Row="5"/>
+
+                                    <TextBlock Text="{loc:Translate LblChromium}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="5"/>
+                                    <TextBox Text="{Binding Chromium, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mcg}" Grid.Column="3" Grid.Row="5"/>
+
+                                    <TextBlock Text="{loc:Translate LblMolybdenum}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="6"/>
+                                    <TextBox Text="{Binding Molybdenum, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mcg}" Grid.Column="1" Grid.Row="6"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                    </WrapPanel>
+
+                    --><!-- ROW 4: Amino Acids & Misc --><!--
+                    <WrapPanel Grid.Row="3" Orientation="Horizontal">
+
+                        --><!-- Amino Acids --><!--
+                        <Border Style="{DynamicResource BorderDashboardCardStyle}" Margin="0,10,10,0">
+                            <StackPanel>
+                                <TextBlock Text="{loc:Translate TitleAminoAcids}" Style="{DynamicResource TextBlockDashBoardTitle}"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Text="{loc:Translate LblCystine}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="0"/>
+                                    <TextBox Text="{Binding Cystine, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="1" Grid.Row="0"/>
+
+                                    <TextBlock Text="{loc:Translate LblHistidine}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="0"/>
+                                    <TextBox Text="{Binding Histidine, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="3" Grid.Row="0"/>
+
+                                    <TextBlock Text="{loc:Translate LblIsoleucine}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="1"/>
+                                    <TextBox Text="{Binding Isoleucine, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="1" Grid.Row="1"/>
+
+                                    <TextBlock Text="{loc:Translate LblLeucine}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="1"/>
+                                    <TextBox Text="{Binding Leucine, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="3" Grid.Row="1"/>
+
+                                    <TextBlock Text="{loc:Translate LblLysine}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="2"/>
+                                    <TextBox Text="{Binding Lysine, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="1" Grid.Row="2"/>
+
+                                    <TextBlock Text="{loc:Translate LblMethionine}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="2"/>
+                                    <TextBox Text="{Binding Methionine, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="3" Grid.Row="2"/>
+
+                                    <TextBlock Text="{loc:Translate LblPhenylalanine}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="3"/>
+                                    <TextBox Text="{Binding Phenylalanine, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="1" Grid.Row="3"/>
+
+                                    <TextBlock Text="{loc:Translate LblThreonine}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="3"/>
+                                    <TextBox Text="{Binding Threonine, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="3" Grid.Row="3"/>
+
+                                    <TextBlock Text="{loc:Translate LblTryptophan}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="4"/>
+                                    <TextBox Text="{Binding Tryptophan, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="1" Grid.Row="4"/>
+
+                                    <TextBlock Text="{loc:Translate LblTyrosine}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="4"/>
+                                    <TextBox Text="{Binding Tyrosine, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="3" Grid.Row="4"/>
+
+                                    <TextBlock Text="{loc:Translate LblValine}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="5"/>
+                                    <TextBox Text="{Binding Valine, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="1" Grid.Row="5"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        --><!-- Water & Bioactives --><!--
+                        <Border Style="{DynamicResource BorderDashboardCardStyle}" Margin="0,10,10,0">
+                            <StackPanel>
+                                <TextBlock Text="{loc:Translate TitleBioactivesAndWater}" Style="{DynamicResource TextBlockDashBoardTitle}"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Text="{loc:Translate LblWater}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="0"/>
+                                    <TextBox Text="{Binding Water, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="1" Grid.Row="0"/>
+
+                                    <TextBlock Text="{loc:Translate LblCaffeine}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="0"/>
+                                    <TextBox Text="{Binding Caffeine, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mg}" Grid.Column="3" Grid.Row="0"/>
+
+                                    <TextBlock Text="{loc:Translate LblAlcohol}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="0" Grid.Row="1"/>
+                                    <TextBox Text="{Binding Alcohol, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_g}" Grid.Column="1" Grid.Row="1"/>
+
+                                    <TextBlock Text="{loc:Translate LblCholine}" FontSize="14" Style="{DynamicResource TextBlockDescribing}" VerticalAlignment="Center" Grid.Column="2" Grid.Row="1"/>
+                                    <TextBox Text="{Binding Choline, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="Decimal_PreviewTextInput" GotKeyboardFocus="SelectAllOnFocus" Style="{DynamicResource TextBoxWithSuffixStyle_mg}" Grid.Column="3" Grid.Row="1"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                    </WrapPanel>
+
+                    --><!-- VALIDATION MESSAGE --><!--
+                    <TextBlock Text="{Binding ValidationMessage}" 
+                               Foreground="Red" 
+                               Margin="8" 
+                               TextWrapping="Wrap"
+                               FontSize="20"
+                               Grid.Row="5"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center"/>
+                </Grid>
+
+            </StackPanel>
+        </Border>
+    </ScrollViewer>-->
+</Page>

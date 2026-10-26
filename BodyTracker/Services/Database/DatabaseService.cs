@@ -2751,7 +2751,7 @@ namespace BodyTracker.Services
                             ? null
                             : reader.GetInt32("exercise_type"),
 
-                        Duration = reader.IsDBNull("duration")
+                        DurationInMilliSeconds = reader.IsDBNull("duration")
                             ? null
                             : reader.GetInt64("duration"),
 

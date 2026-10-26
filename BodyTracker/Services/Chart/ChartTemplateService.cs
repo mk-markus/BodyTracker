@@ -1238,31 +1238,33 @@ namespace BodyTracker.Services
                 bool showDuration,
                 bool showDurationTrend)
         {
-            double max = data.Max(x => x.Duration ?? 0);
-            double min = data.Min(x => x.Duration ?? 0);
+            double max = data.Max(x => x.TotalDuraionHours ?? 0.0);
+            double min = data.Min(x => x.TotalDuraionHours ?? 0.0);
 
             max += max * 0.05;
 
+
+
             var chartDefinitions = new[]
             {
-            new ChartSeriesModel<SamsungExerciseDashboardModel>
-            {
-                Name = "Duration (min)",
-                TrendName = "Duration Trend",
-                Color = SKColors.DodgerBlue,
-                YAxisIndex = 0,
+                new ChartSeriesModel<SamsungExerciseDashboardModel>
+                {
+                    Name = "Duration (h)",
+                    TrendName = "Duration Trend",
+                    Color = SKColors.DodgerBlue,
+                    YAxisIndex = 0,
 
-                IsVisible = showDuration,
-                ShowTrend = showDurationTrend,
-                IsTrendLineVisible = isTrendLineLegendVisible,
+                    IsVisible = showDuration,
+                    ShowTrend = showDurationTrend,
+                    IsTrendLineVisible = isTrendLineLegendVisible,
 
-                StrokeThickness = strokeThickness,
-                GeometrySize = geometrySize,
+                    StrokeThickness = strokeThickness,
+                    GeometrySize = geometrySize,
 
-                DateSelector = x => x.StartTime,
-                ValueSelector = x => x.Duration
-            }
-        };
+                    DateSelector = x => x.StartTime,
+                    ValueSelector = x => x.TotalDuraionHours,
+                }
+            };
 
             var series = ChartSeriesBuilder
                 .CreateSeries(data, chartDefinitions, loessFraction)
@@ -1280,7 +1282,7 @@ namespace BodyTracker.Services
             ChartAxisBuilder.Create(
             new ChartYAxisModel
             {
-                Name = "Min",
+                Name = "Hours",
                 MinLimit = min,
                 MaxLimit = max
             })

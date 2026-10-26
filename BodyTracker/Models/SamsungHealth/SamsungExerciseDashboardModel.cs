@@ -26,7 +26,30 @@ namespace BodyTracker.Models.Chart
         /// <summary>
         /// Gets or sets the total duration of the exercise session, typically measured in minutes.
         /// </summary>
-        public double? Duration { get; set; }
+        public long? DurationInMilliSeconds { get; set; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public double? TotalDuraionHours
+        {
+            get
+            {
+                return TimeSpan.FromMilliseconds(DurationInMilliSeconds ?? 0).TotalHours;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public TimeSpan ParsedDuration
+        {
+            get
+            {
+                var x = TimeSpan.FromMilliseconds(DurationInMilliSeconds ?? 0);
+                return new TimeSpan(x.Hours, x.Minutes, x.Seconds);
+            }
+        }
 
         /// <summary>
         /// Gets or sets the total distance covered during the exercise session, typically measured in kilometers.
