@@ -628,6 +628,15 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Arachidonic Acid (AA) (g) ähnelt.
+        /// </summary>
+        public static string ColAA {
+            get {
+                return ResourceManager.GetString("ColAA", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Activity Type ähnelt.
         /// </summary>
         public static string ColActivityType {
@@ -646,6 +655,15 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Added Sugars (g) ähnelt.
+        /// </summary>
+        public static string ColAddedSugars {
+            get {
+                return ResourceManager.GetString("ColAddedSugars", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Additional ähnelt.
         /// </summary>
         public static string ColAdditional {
@@ -660,6 +678,24 @@ namespace BodyTracker.Resources.Languages {
         public static string ColAdditionalInternal {
             get {
                 return ResourceManager.GetString("ColAdditionalInternal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Alpha-Linolenic Acid (ALA) (g) ähnelt.
+        /// </summary>
+        public static string ColALA {
+            get {
+                return ResourceManager.GetString("ColALA", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Alcohol (g) ähnelt.
+        /// </summary>
+        public static string ColAlcohol {
+            get {
+                return ResourceManager.GetString("ColAlcohol", resourceCulture);
             }
         }
         
@@ -826,7 +862,7 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Caffeine ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Caffeine (mg) ähnelt.
         /// </summary>
         public static string ColCaffeine {
             get {
@@ -835,7 +871,7 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Calcium ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Calcium (mg) ähnelt.
         /// </summary>
         public static string ColCalcium {
             get {
@@ -880,6 +916,15 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Carbohydrates (g) ähnelt.
+        /// </summary>
+        public static string ColCarbs {
+            get {
+                return ResourceManager.GetString("ColCarbs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Chest Circumference (cm) ähnelt.
         /// </summary>
         public static string ColChestCircumference {
@@ -898,7 +943,7 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Cholesterol ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Cholesterol (mg) ähnelt.
         /// </summary>
         public static string ColCholesterol {
             get {
@@ -943,6 +988,15 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Completed ähnelt.
+        /// </summary>
+        public static string ColCompleted {
+            get {
+                return ResourceManager.GetString("ColCompleted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Completion Status ähnelt.
         /// </summary>
         public static string ColCompletionStatus {
@@ -952,7 +1006,7 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Copper ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Copper (mg) ähnelt.
         /// </summary>
         public static string ColCopper {
             get {
@@ -1051,6 +1105,15 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Cystine (g) ähnelt.
+        /// </summary>
+        public static string ColCystine {
+            get {
+                return ResourceManager.GetString("ColCystine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Data UUID ähnelt.
         /// </summary>
         public static string ColDataUuid {
@@ -1132,6 +1195,15 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Docosahexaenoic Acid (DHA) (g) ähnelt.
+        /// </summary>
+        public static string ColDHA {
+            get {
+                return ResourceManager.GetString("ColDHA", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Dietary Fiber ähnelt.
         /// </summary>
         public static string ColDietaryFiber {
@@ -1204,6 +1276,24 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Energy (kcal) ähnelt.
+        /// </summary>
+        public static string ColEnergy {
+            get {
+                return ResourceManager.GetString("ColEnergy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Eicosapentaenoic Acid (EPA) (g) ähnelt.
+        /// </summary>
+        public static string ColEPA {
+            get {
+                return ResourceManager.GetString("ColEPA", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Exercise ähnelt.
         /// </summary>
         public static string ColExercise {
@@ -1245,6 +1335,15 @@ namespace BodyTracker.Resources.Languages {
         public static string ColExerciseType {
             get {
                 return ResourceManager.GetString("ColExerciseType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Total Fat (g) ähnelt.
+        /// </summary>
+        public static string ColFat {
+            get {
+                return ResourceManager.GetString("ColFat", resourceCulture);
             }
         }
         
@@ -1312,7 +1411,16 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Folate ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Dietary Fiber (g) ähnelt.
+        /// </summary>
+        public static string ColFiber {
+            get {
+                return ResourceManager.GetString("ColFiber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Folate (µg) ähnelt.
         /// </summary>
         public static string ColFolate {
             get {
@@ -1420,6 +1528,15 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Histidine (g) ähnelt.
+        /// </summary>
+        public static string ColHistidine {
+            get {
+                return ResourceManager.GetString("ColHistidine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die ID ähnelt.
         /// </summary>
         public static string ColId {
@@ -1447,6 +1564,15 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Insoluble Fiber (g) ähnelt.
+        /// </summary>
+        public static string ColInsolubleFiber {
+            get {
+                return ResourceManager.GetString("ColInsolubleFiber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Integrated ID ähnelt.
         /// </summary>
         public static string ColIntegratedId {
@@ -1465,11 +1591,38 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Iron ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Iron (mg) ähnelt.
         /// </summary>
         public static string ColIron {
             get {
                 return ResourceManager.GetString("ColIron", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Isoleucine (g) ähnelt.
+        /// </summary>
+        public static string ColIsoleucine {
+            get {
+                return ResourceManager.GetString("ColIsoleucine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Linoleic Acid (LA) (g) ähnelt.
+        /// </summary>
+        public static string ColLA {
+            get {
+                return ResourceManager.GetString("ColLA", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Leucine (g) ähnelt.
+        /// </summary>
+        public static string ColLeucine {
+            get {
+                return ResourceManager.GetString("ColLeucine", resourceCulture);
             }
         }
         
@@ -1519,7 +1672,16 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Magnesium ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Lysine (g) ähnelt.
+        /// </summary>
+        public static string ColLysine {
+            get {
+                return ResourceManager.GetString("ColLysine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Magnesium (mg) ähnelt.
         /// </summary>
         public static string ColMagnesium {
             get {
@@ -1528,7 +1690,7 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Manganese ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Manganese (mg) ähnelt.
         /// </summary>
         public static string ColManganese {
             get {
@@ -1663,6 +1825,15 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Methionine (g) ähnelt.
+        /// </summary>
+        public static string ColMethionine {
+            get {
+                return ResourceManager.GetString("ColMethionine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Metric Serving Amount ähnelt.
         /// </summary>
         public static string ColMetricServingAmount {
@@ -1762,6 +1933,15 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Monounsaturated Fat (g) ähnelt.
+        /// </summary>
+        public static string ColMonounsaturated {
+            get {
+                return ResourceManager.GetString("ColMonounsaturated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Name ähnelt.
         /// </summary>
         public static string ColName {
@@ -1771,11 +1951,47 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Net Carbs (g) ähnelt.
+        /// </summary>
+        public static string ColNetCarbs {
+            get {
+                return ResourceManager.GetString("ColNetCarbs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Niacin ähnelt.
         /// </summary>
         public static string ColNiacin {
             get {
                 return ResourceManager.GetString("ColNiacin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Omega-3 Fatty Acids (g) ähnelt.
+        /// </summary>
+        public static string ColOmega3 {
+            get {
+                return ResourceManager.GetString("ColOmega3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Omega-6 Fatty Acids (g) ähnelt.
+        /// </summary>
+        public static string ColOmega6 {
+            get {
+                return ResourceManager.GetString("ColOmega6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Oxalate (mg) ähnelt.
+        /// </summary>
+        public static string ColOxalate {
+            get {
+                return ResourceManager.GetString("ColOxalate", resourceCulture);
             }
         }
         
@@ -1825,11 +2041,29 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Phosphorus ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Phenylalanine (g) ähnelt.
+        /// </summary>
+        public static string ColPhenylalanine {
+            get {
+                return ResourceManager.GetString("ColPhenylalanine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Phosphorus (mg) ähnelt.
         /// </summary>
         public static string ColPhosphorus {
             get {
                 return ResourceManager.GetString("ColPhosphorus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Phytate (mg) ähnelt.
+        /// </summary>
+        public static string ColPhytate {
+            get {
+                return ResourceManager.GetString("ColPhytate", resourceCulture);
             }
         }
         
@@ -1852,6 +2086,15 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Polyunsaturated Fat (g) ähnelt.
+        /// </summary>
+        public static string ColPolyunsaturated {
+            get {
+                return ResourceManager.GetString("ColPolyunsaturated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Polyunsaturated Fat ähnelt.
         /// </summary>
         public static string ColPolyunsaturatedFat {
@@ -1861,7 +2104,7 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Potassium ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Potassium (mg) ähnelt.
         /// </summary>
         public static string ColPotassium {
             get {
@@ -1888,7 +2131,7 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Protein ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Protein (g) ähnelt.
         /// </summary>
         public static string ColProtein {
             get {
@@ -1960,6 +2203,15 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Saturated Fat (g) ähnelt.
+        /// </summary>
+        public static string ColSaturated {
+            get {
+                return ResourceManager.GetString("ColSaturated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Saturated Fat ähnelt.
         /// </summary>
         public static string ColSaturatedFat {
@@ -1969,7 +2221,7 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Selenium ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Selenium (µg) ähnelt.
         /// </summary>
         public static string ColSelenium {
             get {
@@ -2014,11 +2266,20 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Sodium ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Sodium (mg) ähnelt.
         /// </summary>
         public static string ColSodium {
             get {
                 return ResourceManager.GetString("ColSodium", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Soluble Fiber (g) ähnelt.
+        /// </summary>
+        public static string ColSolubleFiber {
+            get {
+                return ResourceManager.GetString("ColSolubleFiber", resourceCulture);
             }
         }
         
@@ -2086,6 +2347,15 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Starch (g) ähnelt.
+        /// </summary>
+        public static string ColStarch {
+            get {
+                return ResourceManager.GetString("ColStarch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Start Latitude ähnelt.
         /// </summary>
         public static string ColStartLatitude {
@@ -2140,6 +2410,15 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Sugars (g) ähnelt.
+        /// </summary>
+        public static string ColSugars {
+            get {
+                return ResourceManager.GetString("ColSugars", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Superset ID ähnelt.
         /// </summary>
         public static string ColSupersetId {
@@ -2172,6 +2451,15 @@ namespace BodyTracker.Resources.Languages {
         public static string ColThiamin {
             get {
                 return ResourceManager.GetString("ColThiamin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Threonine (g) ähnelt.
+        /// </summary>
+        public static string ColThreonine {
+            get {
+                return ResourceManager.GetString("ColThreonine", resourceCulture);
             }
         }
         
@@ -2230,6 +2518,33 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Trans Fat (g) ähnelt.
+        /// </summary>
+        public static string ColTransFats {
+            get {
+                return ResourceManager.GetString("ColTransFats", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Tryptophan (g) ähnelt.
+        /// </summary>
+        public static string ColTryptophan {
+            get {
+                return ResourceManager.GetString("ColTryptophan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Tyrosine (g) ähnelt.
+        /// </summary>
+        public static string ColTyrosine {
+            get {
+                return ResourceManager.GetString("ColTyrosine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Unit ähnelt.
         /// </summary>
         public static string ColUnit {
@@ -2284,7 +2599,16 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Vitamin A ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Valine (g) ähnelt.
+        /// </summary>
+        public static string ColValine {
+            get {
+                return ResourceManager.GetString("ColValine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Vitamin A (µg) ähnelt.
         /// </summary>
         public static string ColVitaminA {
             get {
@@ -2293,7 +2617,16 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Vitamin B12 ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Vitamin B1 (Thiamine) (mg) ähnelt.
+        /// </summary>
+        public static string ColVitaminB1 {
+            get {
+                return ResourceManager.GetString("ColVitaminB1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Vitamin B12 (Cobalamin) (µg) ähnelt.
         /// </summary>
         public static string ColVitaminB12 {
             get {
@@ -2302,7 +2635,34 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Vitamin B6 ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Vitamin B2 (Riboflavin) (mg) ähnelt.
+        /// </summary>
+        public static string ColVitaminB2 {
+            get {
+                return ResourceManager.GetString("ColVitaminB2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Vitamin B3 (Niacin) (mg) ähnelt.
+        /// </summary>
+        public static string ColVitaminB3 {
+            get {
+                return ResourceManager.GetString("ColVitaminB3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Vitamin B5 (Pantothenic Acid) (mg) ähnelt.
+        /// </summary>
+        public static string ColVitaminB5 {
+            get {
+                return ResourceManager.GetString("ColVitaminB5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Vitamin B6 (Pyridoxine) (mg) ähnelt.
         /// </summary>
         public static string ColVitaminB6 {
             get {
@@ -2311,7 +2671,7 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Vitamin C ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Vitamin C (mg) ähnelt.
         /// </summary>
         public static string ColVitaminC {
             get {
@@ -2320,7 +2680,7 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Vitamin D ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Vitamin D (IU) ähnelt.
         /// </summary>
         public static string ColVitaminD {
             get {
@@ -2329,7 +2689,7 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Vitamin E ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Vitamin E (mg) ähnelt.
         /// </summary>
         public static string ColVitaminE {
             get {
@@ -2338,7 +2698,7 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Vitamin K ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Vitamin K (µg) ähnelt.
         /// </summary>
         public static string ColVitaminK {
             get {
@@ -2365,6 +2725,15 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Water (g) ähnelt.
+        /// </summary>
+        public static string ColWater {
+            get {
+                return ResourceManager.GetString("ColWater", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Weight (kg) ähnelt.
         /// </summary>
         public static string ColWeightKg {
@@ -2383,7 +2752,7 @@ namespace BodyTracker.Resources.Languages {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Zinc ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Zinc (mg) ähnelt.
         /// </summary>
         public static string ColZinc {
             get {
@@ -3477,6 +3846,15 @@ namespace BodyTracker.Resources.Languages {
         public static string TitleBodyDimensions {
             get {
                 return ResourceManager.GetString("TitleBodyDimensions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Cronometer Import ähnelt.
+        /// </summary>
+        public static string TitleCronometerExcelImport {
+            get {
+                return ResourceManager.GetString("TitleCronometerExcelImport", resourceCulture);
             }
         }
         

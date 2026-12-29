@@ -1581,4 +1581,83 @@
   <data name="Status_Workout_Download" xml:space="preserve">
     <value>Heruntergeladen...</value>
   </data>
+
+	<data name="TitleCronometerExcelImport" xml:space="preserve"><value>Cronometer-Import</value></data>
+
+	<!-- General -->
+	<data name="ColDate" xml:space="preserve"><value>Datum</value></data>
+	<data name="ColEnergy" xml:space="preserve"><value>Energie (kcal)</value></data>
+	<data name="ColAlcohol" xml:space="preserve"><value>Alkohol (g)</value></data>
+	<data name="ColCaffeine" xml:space="preserve"><value>Koffein (mg)</value></data>
+	<data name="ColOxalate" xml:space="preserve"><value>Oxalat (mg)</value></data>
+	<data name="ColPhytate" xml:space="preserve"><value>Phytat (mg)</value></data>
+	<data name="ColWater" xml:space="preserve"><value>Wasser (g)</value></data>
+
+	<!-- Vitamins -->
+	<data name="ColVitaminB1" xml:space="preserve"><value>Vitamin B1 (Thiamin) (mg)</value></data>
+	<data name="ColVitaminB2" xml:space="preserve"><value>Vitamin B2 (Riboflavin) (mg)</value></data>
+	<data name="ColVitaminB3" xml:space="preserve"><value>Vitamin B3 (Niacin) (mg)</value></data>
+	<data name="ColVitaminB5" xml:space="preserve"><value>Vitamin B5 (Pantothensäure) (mg)</value></data>
+	<data name="ColVitaminB6" xml:space="preserve"><value>Vitamin B6 (Pyridoxin) (mg)</value></data>
+	<data name="ColVitaminB12" xml:space="preserve"><value>Vitamin B12 (Cobalamin) (µg)</value></data>
+	<data name="ColFolate" xml:space="preserve"><value>Folat (µg)</value></data>
+	<data name="ColVitaminA" xml:space="preserve"><value>Vitamin A (µg)</value></data>
+	<data name="ColVitaminC" xml:space="preserve"><value>Vitamin C (mg)</value></data>
+	<data name="ColVitaminD" xml:space="preserve"><value>Vitamin D (IE)</value></data>
+	<data name="ColVitaminE" xml:space="preserve"><value>Vitamin E (mg)</value></data>
+	<data name="ColVitaminK" xml:space="preserve"><value>Vitamin K (µg)</value></data>
+
+	<!-- Minerals -->
+	<data name="ColCalcium" xml:space="preserve"><value>Kalzium (mg)</value></data>
+	<data name="ColCopper" xml:space="preserve"><value>Kupfer (mg)</value></data>
+	<data name="ColIron" xml:space="preserve"><value>Eisen (mg)</value></data>
+	<data name="ColMagnesium" xml:space="preserve"><value>Magnesium (mg)</value></data>
+	<data name="ColManganese" xml:space="preserve"><value>Mangan (mg)</value></data>
+	<data name="ColPhosphorus" xml:space="preserve"><value>Phosphor (mg)</value></data>
+	<data name="ColPotassium" xml:space="preserve"><value>Kalium (mg)</value></data>
+	<data name="ColSelenium" xml:space="preserve"><value>Selen (µg)</value></data>
+	<data name="ColSodium" xml:space="preserve"><value>Natrium (mg)</value></data>
+	<data name="ColZinc" xml:space="preserve"><value>Zink (mg)</value></data>
+
+	<!-- Carbohydrates -->
+	<data name="ColNetCarbs" xml:space="preserve"><value>Netto-Kohlenhydrate (g)</value></data>
+	<data name="ColCarbs" xml:space="preserve"><value>Kohlenhydrate (g)</value></data>
+	<data name="ColFiber" xml:space="preserve"><value>Ballaststoffe (g)</value></data>
+	<data name="ColInsolubleFiber" xml:space="preserve"><value>Unlösliche Ballaststoffe (g)</value></data>
+	<data name="ColSolubleFiber" xml:space="preserve"><value>Lösliche Ballaststoffe (g)</value></data>
+	<data name="ColStarch" xml:space="preserve"><value>Stärke (g)</value></data>
+	<data name="ColSugars" xml:space="preserve"><value>Zucker (g)</value></data>
+	<data name="ColAddedSugars" xml:space="preserve"><value>Zugesetzter Zucker (g)</value></data>
+
+	<!-- Fats -->
+	<data name="ColFat" xml:space="preserve"><value>Gesamtfett (g)</value></data>
+	<data name="ColCholesterol" xml:space="preserve"><value>Cholesterin (mg)</value></data>
+	<data name="ColMonounsaturated" xml:space="preserve"><value>Einfach ungesättigte Fettsäuren (g)</value></data>
+	<data name="ColPolyunsaturated" xml:space="preserve"><value>Mehrfach ungesättigte Fettsäuren (g)</value></data>
+	<data name="ColSaturated" xml:space="preserve"><value>Gesättigte Fettsäuren (g)</value></data>
+	<data name="ColTransFats" xml:space="preserve"><value>Transfettsäuren (g)</value></data>
+	<data name="ColOmega3" xml:space="preserve"><value>Omega-3-Fettsäuren (g)</value></data>
+	<data name="ColALA" xml:space="preserve"><value>Alpha-Linolensäure (ALA) (g)</value></data>
+	<data name="ColDHA" xml:space="preserve"><value>Docosahexaensäure (DHA) (g)</value></data>
+	<data name="ColEPA" xml:space="preserve"><value>Eicosapentaensäure (EPA) (g)</value></data>
+	<data name="ColOmega6" xml:space="preserve"><value>Omega-6-Fettsäuren (g)</value></data>
+	<data name="ColAA" xml:space="preserve"><value>Arachidonsäure (AA) (g)</value></data>
+	<data name="ColLA" xml:space="preserve"><value>Linolsäure (LA) (g)</value></data>
+
+	<!-- Amino Acids -->
+	<data name="ColCystine" xml:space="preserve"><value>Cystin (g)</value></data>
+	<data name="ColHistidine" xml:space="preserve"><value>Histidin (g)</value></data>
+	<data name="ColIsoleucine" xml:space="preserve"><value>Isoleucin (g)</value></data>
+	<data name="ColLeucine" xml:space="preserve"><value>Leucin (g)</value></data>
+	<data name="ColLysine" xml:space="preserve"><value>Lysin (g)</value></data>
+	<data name="ColMethionine" xml:space="preserve"><value>Methionin (g)</value></data>
+	<data name="ColPhenylalanine" xml:space="preserve"><value>Phenylalanin (g)</value></data>
+	<data name="ColProtein" xml:space="preserve"><value>Protein (g)</value></data>
+	<data name="ColThreonine" xml:space="preserve"><value>Threonin (g)</value></data>
+	<data name="ColTryptophan" xml:space="preserve"><value>Tryptophan (g)</value></data>
+	<data name="ColTyrosine" xml:space="preserve"><value>Tyrosin (g)</value></data>
+	<data name="ColValine" xml:space="preserve"><value>Valin (g)</value></data>
+
+	<!-- Status -->
+	<data name="ColCompleted" xml:space="preserve"><value>Abgeschlossen</value></data>
 </root>

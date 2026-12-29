@@ -27,7 +27,6 @@
     <None Remove="Resources\Images\Caliper_Female_Male_de.png" />
     <None Remove="Resources\Images\Caliper_Female_Male_en.png" />
     <None Remove="Resources\Images\Gemini_Generated_Image_zew65qzew65qzew6_1.jpg" />
-    <None Remove="Resources\JsonFiles\Database_Exercises.json" />
     <None Remove="Resources\JsonFiles\exercises.json" />
   </ItemGroup>
   <ItemGroup>
@@ -47,7 +46,7 @@
     <Content Include="Resources\Images\Caliper_Female_Male_en.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\JsonFiles\Database_Exercises.json">
+    <Content Include="Resources\JsonFiles\Database_Exercises_1.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
@@ -63,6 +62,7 @@
     <PackageReference Include="LiveChartsCore" Version="2.0.5" />
     <PackageReference Include="LiveChartsCore.SkiaSharpView" Version="2.0.5" />
     <PackageReference Include="LiveChartsCore.SkiaSharpView.WPF" Version="2.0.5" />
+    <PackageReference Include="Microsoft.Playwright" Version="1.66.1" />
     <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.161" />
     <PackageReference Include="MySqlConnector" Version="2.6.2" />
     <PackageReference Include="Portkit.ComponentModel" Version="1.1.2" />
@@ -137,5 +137,10 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resource1.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="Resources\JsonFiles\Database_Exercises.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 </Project>

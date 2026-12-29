@@ -24,8 +24,12 @@
     "level": "beginner",
     "mechanic": "isolation",
     "equipment": "machine",
-    "primaryMuscles": [ "Shoulders" ],
-    "secondaryMuscles": [ "Middle back" ],
+    "primaryMuscles": [
+      "Shoulders"
+    ],
+    "secondaryMuscles": [
+      "Middle back"
+    ],
     "instructions": [],
     "category": "strength",
     "images": [],
@@ -37,7 +41,9 @@
     "level": "beginner",
     "mechanic": "isolation",
     "equipment": "machine",
-    "primaryMuscles": [ "Shoulders" ],
+    "primaryMuscles": [
+      "Shoulders"
+    ],
     "secondaryMuscles": [],
     "instructions": [],
     "category": "strength",
@@ -50,8 +56,13 @@
     "level": "beginner",
     "mechanic": "compound",
     "equipment": "machine",
-    "primaryMuscles": [ "Chest" ],
-    "secondaryMuscles": [ "Triceps", "Shoulders" ],
+    "primaryMuscles": [
+      "Chest"
+    ],
+    "secondaryMuscles": [
+      "Triceps",
+      "Shoulders"
+    ],
     "instructions": [],
     "category": "strength",
     "images": [],
@@ -63,8 +74,12 @@
     "level": "beginner",
     "mechanic": "isolation",
     "equipment": "cable",
-    "primaryMuscles": [ "Biceps" ],
-    "secondaryMuscles": [ "Forearms" ],
+    "primaryMuscles": [
+      "Biceps"
+    ],
+    "secondaryMuscles": [
+      "Forearms"
+    ],
     "instructions": [],
     "category": "strength",
     "images": [],
@@ -76,7 +91,9 @@
     "level": "beginner",
     "mechanic": "isolation",
     "equipment": "cable",
-    "primaryMuscles": [ "Triceps" ],
+    "primaryMuscles": [
+      "Triceps"
+    ],
     "secondaryMuscles": [],
     "instructions": [],
     "category": "strength",
@@ -1064,5 +1081,245 @@
     "category": "strength",
     "images": [],
     "id": "hyperextension"
+  },
+  {
+    "name": "Butterfly Maschine (Restart)",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "machine",
+    "primaryMuscles": [
+      "Chest"
+    ],
+    "secondaryMuscles": [
+      "Shoulders"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "id": "butterfly_maschine_restart"
+  },
+  {
+    "name": "Einarmiges Trizepsdrücken (Kabelzug)",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "Triceps"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "id": "einarmiges_trizepsdruecken_kabelzug"
+  },
+  {
+    "name": "Enges sitzendes Rudern (Kabelzug)",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "Middle back"
+    ],
+    "secondaryMuscles": [
+      "Lats",
+      "Biceps"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "id": "enges_sitzendes_rudern_kabelzug"
+  },
+  {
+    "name": "Gehen",
+    "force": null,
+    "level": "beginner",
+    "mechanic": null,
+    "equipment": "body only",
+    "primaryMuscles": [
+      "Quadriceps",
+      "Hamstrings",
+      "Calves"
+    ],
+    "secondaryMuscles": [
+      "Glutes",
+      "Abdominals"
+    ],
+    "instructions": [],
+    "category": "cardio",
+    "images": [],
+    "id": "gehen"
+  },
+  {
+    "name": "Gym80 3018 Wadenmaschine stehend",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "machine",
+    "primaryMuscles": [
+      "Calves"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "id": "gym80_3018_wadenmaschine_stehend"
+  },
+  {
+    "name": "Gym80 3023N Einarmig Incline Chest Press",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "machine",
+    "primaryMuscles": [
+      "Chest"
+    ],
+    "secondaryMuscles": [
+      "Triceps",
+      "Shoulders"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "id": "gym80_3023n_einarmig_incline_chest_press"
+  },
+  {
+    "name": "Gym80 4311 Pure Kraft Rückenzugmaschine Dual",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "machine",
+    "primaryMuscles": [
+      "Lats"
+    ],
+    "secondaryMuscles": [
+      "Biceps",
+      "Middle back"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "id": "gym80_4311_pure_kraft_rueckenzugmaschine_dual"
+  },
+  {
+    "name": "Gym80 4345 Pure Kraft Wadenmaschine stehend",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "machine",
+    "primaryMuscles": [
+      "Calves"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "id": "gym80_4345_pure_kraft_wadenmaschine_stehend"
+  },
+  {
+    "name": "Gym80 4355 Pure Kraft Bizepsmaschine Dual",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "machine",
+    "primaryMuscles": [
+      "Biceps"
+    ],
+    "secondaryMuscles": [
+      "Forearms"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "id": "gym80_4355_pure_kraft_bizepsmaschine_dual"
+  },
+  {
+    "name": "Hüftabduktion (Kabelzug)",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "Abductors"
+    ],
+    "secondaryMuscles": [
+      "Glutes"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "id": "hueftabduktion_kabelzug"
+  },
+  {
+    "name": "Hüftadduktion (Kabelzug)",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "Adductors"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "id": "hueftadduktion_kabelzug"
+  },
+  {
+    "name": "Rudern Mittlerer Mag Griff Zur Brust",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "Middle back"
+    ],
+    "secondaryMuscles": [
+      "Lats",
+      "Biceps",
+      "Shoulders"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "id": "rudern_mittlerer_mag_griff_zur_brust"
+  },
+  {
+    "name": "Schrägbankdrücken (Kurzhantel)",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "Chest"
+    ],
+    "secondaryMuscles": [
+      "Triceps",
+      "Shoulders"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "id": "schraegbankdruecken_kurzhantel"
+  },
+  {
+    "name": "Schulterdrücken (Multipresse)",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "machine",
+    "primaryMuscles": [
+      "Shoulders"
+    ],
+    "secondaryMuscles": [
+      "Triceps",
+      "Chest"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "id": "schulterdruecken_multipresse"
   }
 ]

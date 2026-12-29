@@ -196,9 +196,6 @@ namespace BodyTracker.ViewModels
         public async Task<bool> InitializeAsync()
         {
 
-            var test = await GeminiApi.GetCronometerJsonFromUrlAsync("https://www.zurueckzumursprung.at/produkte/bio-roggenvollkornbrot-aus-der-backbox-500g/");
-
-            MessageBox.Show($"Test: {test}");
             try
             {
                 SelectedPerson = null;

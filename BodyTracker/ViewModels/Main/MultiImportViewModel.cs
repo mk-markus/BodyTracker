@@ -97,7 +97,7 @@ namespace BodyTracker.ViewModels
         /// A cached instance of the food intake import page.
         /// </summary>
         /// <remarks>Maintains a single instance in memory to preserve state and avoid redundant instantiation overhead during navigation.</remarks>
-        private FoodIntakeImportView foodIntakeImportView;
+        private CronometerEntryImportView cronometerFoodIntakeImportView;
         
         /// <summary>
         /// A cached instance of the food intake import page.
@@ -184,8 +184,8 @@ namespace BodyTracker.ViewModels
         /// <returns>A task representing the asynchronous operation.</returns>
         private async Task ShowFoodIntakeImportPage()
         {
-            if (foodIntakeImportView == null) foodIntakeImportView = new FoodIntakeImportView(databaseService);
-            CurrentPage = foodIntakeImportView;
+            if (cronometerFoodIntakeImportView == null) cronometerFoodIntakeImportView = new CronometerEntryImportView(databaseService);
+            CurrentPage = cronometerFoodIntakeImportView;
         }
 
         /// <summary>

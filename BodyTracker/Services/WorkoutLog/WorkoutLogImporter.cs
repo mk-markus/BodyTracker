@@ -170,6 +170,11 @@ namespace BodyTracker.Services
             return new Guid(hash);
         }
 
+        /// <summary>
+        /// Computes a SHA256 hash from the specified workout's properties.
+        /// </summary>
+        /// <param name="workout">The workout data used to generate the hash.</param>
+        /// <returns>A hexadecimal string representation of the computed hash.</returns>
         public static string GenerateWorkoutHash(HevyAppCSVModel workout)
         {
             var rawString =

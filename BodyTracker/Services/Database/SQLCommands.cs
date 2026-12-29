@@ -1808,7 +1808,6 @@ namespace BodyTracker.Services
 
         #endregion
 
-
         #region Samsung Health Food Info SQL Commands
 
         public string GetFoodInfoExistenceCheckSql()
@@ -2626,7 +2625,6 @@ namespace BodyTracker.Services
 
         #endregion
 
-
         #region WorkoutLog SQL Commands
 
         /// <summary>
@@ -2900,6 +2898,463 @@ namespace BodyTracker.Services
           ORDER BY start_time DESC;";
         }
 
+
+        #endregion
+
+        #region Cronometer Nutrition SQL Commands
+
+        /// <summary>
+        /// Generates the SQL command string for inserting or updating Cronometer
+        /// nutrition records using an upsert pattern.
+        /// </summary>
+        /// <remarks>
+        /// Constructs an INSERT statement targeting the
+        /// <c>tbl_CronometerNutrition</c> table with
+        /// <c>ON DUPLICATE KEY UPDATE</c> logic based on the unique
+        /// combination of person ID and entry date.
+        /// </remarks>
+        /// <returns>
+        /// A string containing the parameterized SQL upsert query
+        /// for Cronometer nutrition data.
+        /// </returns>
+        public string GetCronometerNutritionUpsertSql()
+        {
+            return @"INSERT INTO tbl_CronometerNutrition
+            (
+                person_id,
+                entry_date,
+                update_date,
+                energy_kcal,
+                alcohol_g,
+                caffeine_mg,
+                oxalate_mg,
+                phytate_mg,
+                water_g,
+
+                b1_thiamine_mg,
+                b2_riboflavin_mg,
+                b3_niacin_mg,
+                b5_pantothenic_acid_mg,
+                b6_pyridoxine_mg,
+                b12_cobalamin_ug,
+                folate_ug,
+                vitamin_a_ug,
+                vitamin_c_mg,
+                vitamin_d_iu,
+                vitamin_e_mg,
+                vitamin_k_ug,
+
+                calcium_mg,
+                copper_mg,
+                iron_mg,
+                magnesium_mg,
+                manganese_mg,
+                phosphorus_mg,
+                potassium_mg,
+                selenium_ug,
+                sodium_mg,
+                zinc_mg,
+
+                net_carbs_g,
+                carbs_g,
+                fiber_g,
+                insoluble_fiber_g,
+                soluble_fiber_g,
+                starch_g,
+                sugars_g,
+                added_sugars_g,
+
+                fat_g,
+                cholesterol_mg,
+                monounsaturated_g,
+                polyunsaturated_g,
+                saturated_g,
+                trans_fats_g,
+                omega3_g,
+                ala_g,
+                dha_g,
+                epa_g,
+                omega6_g,
+                aa_g,
+                la_g,
+
+                cystine_g,
+                histidine_g,
+                isoleucine_g,
+                leucine_g,
+                lysine_g,
+                methionine_g,
+                phenylalanine_g,
+                protein_g,
+                threonine_g,
+                tryptophan_g,
+                tyrosine_g,
+                valine_g,
+
+                completed
+            )
+            VALUES
+            (
+                @PersonId,
+                @EntryDate,
+                @UpdateDate,
+                @EnergyKcal,
+                @AlcoholG,
+                @CaffeineMg,
+                @OxalateMg,
+                @PhytateMg,
+                @WaterG,
+
+                @B1ThiamineMg,
+                @B2RiboflavinMg,
+                @B3NiacinMg,
+                @B5PantothenicAcidMg,
+                @B6PyridoxineMg,
+                @B12CobalaminUg,
+                @FolateUg,
+                @VitaminAUg,
+                @VitaminCMg,
+                @VitaminDIU,
+                @VitaminEMg,
+                @VitaminKUg,
+
+                @CalciumMg,
+                @CopperMg,
+                @IronMg,
+                @MagnesiumMg,
+                @ManganeseMg,
+                @PhosphorusMg,
+                @PotassiumMg,
+                @SeleniumUg,
+                @SodiumMg,
+                @ZincMg,
+
+                @NetCarbsG,
+                @CarbsG,
+                @FiberG,
+                @InsolubleFiberG,
+                @SolubleFiberG,
+                @StarchG,
+                @SugarsG,
+                @AddedSugarsG,
+
+                @FatG,
+                @CholesterolMg,
+                @MonounsaturatedG,
+                @PolyunsaturatedG,
+                @SaturatedG,
+                @TransFatsG,
+                @Omega3G,
+                @ALAG,
+                @DHAG,
+                @EPAG,
+                @Omega6G,
+                @AAG,
+                @LAG,
+
+                @CystineG,
+                @HistidineG,
+                @IsoleucineG,
+                @LeucineG,
+                @LysineG,
+                @MethionineG,
+                @PhenylalanineG,
+                @ProteinG,
+                @ThreonineG,
+                @TryptophanG,
+                @TyrosineG,
+                @ValineG,
+
+                @Completed
+            )
+            ON DUPLICATE KEY UPDATE
+
+                energy_kcal = VALUES(energy_kcal),
+                alcohol_g = VALUES(alcohol_g),
+                caffeine_mg = VALUES(caffeine_mg),
+                oxalate_mg = VALUES(oxalate_mg),
+                phytate_mg = VALUES(phytate_mg),
+                water_g = VALUES(water_g),
+
+                b1_thiamine_mg = VALUES(b1_thiamine_mg),
+                b2_riboflavin_mg = VALUES(b2_riboflavin_mg),
+                b3_niacin_mg = VALUES(b3_niacin_mg),
+                b5_pantothenic_acid_mg = VALUES(b5_pantothenic_acid_mg),
+                b6_pyridoxine_mg = VALUES(b6_pyridoxine_mg),
+                b12_cobalamin_ug = VALUES(b12_cobalamin_ug),
+                folate_ug = VALUES(folate_ug),
+                vitamin_a_ug = VALUES(vitamin_a_ug),
+                vitamin_c_mg = VALUES(vitamin_c_mg),
+                vitamin_d_iu = VALUES(vitamin_d_iu),
+                vitamin_e_mg = VALUES(vitamin_e_mg),
+                vitamin_k_ug = VALUES(vitamin_k_ug),
+
+                calcium_mg = VALUES(calcium_mg),
+                copper_mg = VALUES(copper_mg),
+                iron_mg = VALUES(iron_mg),
+                magnesium_mg = VALUES(magnesium_mg),
+                manganese_mg = VALUES(manganese_mg),
+                phosphorus_mg = VALUES(phosphorus_mg),
+                potassium_mg = VALUES(potassium_mg),
+                selenium_ug = VALUES(selenium_ug),
+                sodium_mg = VALUES(sodium_mg),
+                zinc_mg = VALUES(zinc_mg),
+
+                net_carbs_g = VALUES(net_carbs_g),
+                carbs_g = VALUES(carbs_g),
+                fiber_g = VALUES(fiber_g),
+                insoluble_fiber_g = VALUES(insoluble_fiber_g),
+                soluble_fiber_g = VALUES(soluble_fiber_g),
+                starch_g = VALUES(starch_g),
+                sugars_g = VALUES(sugars_g),
+                added_sugars_g = VALUES(added_sugars_g),
+
+                fat_g = VALUES(fat_g),
+                cholesterol_mg = VALUES(cholesterol_mg),
+                monounsaturated_g = VALUES(monounsaturated_g),
+                polyunsaturated_g = VALUES(polyunsaturated_g),
+                saturated_g = VALUES(saturated_g),
+                trans_fats_g = VALUES(trans_fats_g),
+                omega3_g = VALUES(omega3_g),
+                ala_g = VALUES(ala_g),
+                dha_g = VALUES(dha_g),
+                epa_g = VALUES(epa_g),
+                omega6_g = VALUES(omega6_g),
+                aa_g = VALUES(aa_g),
+                la_g = VALUES(la_g),
+
+                cystine_g = VALUES(cystine_g),
+                histidine_g = VALUES(histidine_g),
+                isoleucine_g = VALUES(isoleucine_g),
+                leucine_g = VALUES(leucine_g),
+                lysine_g = VALUES(lysine_g),
+                methionine_g = VALUES(methionine_g),
+                phenylalanine_g = VALUES(phenylalanine_g),
+                protein_g = VALUES(protein_g),
+                threonine_g = VALUES(threonine_g),
+                tryptophan_g = VALUES(tryptophan_g),
+                tyrosine_g = VALUES(tyrosine_g),
+                valine_g = VALUES(valine_g),
+
+                completed = VALUES(completed);";
+        }
+
+        /// <summary>
+        /// Generates the SQL command string for updating existing Cronometer
+        /// nutrition records in the database.
+        /// </summary>
+        /// <remarks>
+        /// Constructs an UPDATE statement targeting the
+        /// <c>tbl_CronometerNutrition</c> table using parameterized
+        /// nutritional attributes, filtered by person ID and entry date.
+        /// </remarks>
+        /// <returns>
+        /// A string containing the parameterized SQL update query
+        /// for Cronometer nutrition data.
+        /// </returns>
+        public string GetCronometerNutritionUpdateSql()
+        {
+                    return @"UPDATE tbl_CronometerNutrition
+            SET
+                energy_kcal = @EnergyKcal,
+                alcohol_g = @AlcoholG,
+                caffeine_mg = @CaffeineMg,
+                oxalate_mg = @OxalateMg,
+                phytate_mg = @PhytateMg,
+                water_g = @WaterG,
+
+                b1_thiamine_mg = @B1ThiamineMg,
+                b2_riboflavin_mg = @B2RiboflavinMg,
+                b3_niacin_mg = @B3NiacinMg,
+                b5_pantothenic_acid_mg = @B5PantothenicAcidMg,
+                b6_pyridoxine_mg = @B6PyridoxineMg,
+                b12_cobalamin_ug = @B12CobalaminUg,
+                folate_ug = @FolateUg,
+                vitamin_a_ug = @VitaminAUg,
+                vitamin_c_mg = @VitaminCMg,
+                vitamin_d_iu = @VitaminDIU,
+                vitamin_e_mg = @VitaminEMg,
+                vitamin_k_ug = @VitaminKUg,
+
+                calcium_mg = @CalciumMg,
+                copper_mg = @CopperMg,
+                iron_mg = @IronMg,
+                magnesium_mg = @MagnesiumMg,
+                manganese_mg = @ManganeseMg,
+                phosphorus_mg = @PhosphorusMg,
+                potassium_mg = @PotassiumMg,
+                selenium_ug = @SeleniumUg,
+                sodium_mg = @SodiumMg,
+                zinc_mg = @ZincMg,
+
+                net_carbs_g = @NetCarbsG,
+                carbs_g = @CarbsG,
+                fiber_g = @FiberG,
+                insoluble_fiber_g = @InsolubleFiberG,
+                soluble_fiber_g = @SolubleFiberG,
+                starch_g = @StarchG,
+                sugars_g = @SugarsG,
+                added_sugars_g = @AddedSugarsG,
+
+                fat_g = @FatG,
+                cholesterol_mg = @CholesterolMg,
+                monounsaturated_g = @MonounsaturatedG,
+                polyunsaturated_g = @PolyunsaturatedG,
+                saturated_g = @SaturatedG,
+                trans_fats_g = @TransFatsG,
+                omega3_g = @Omega3G,
+                ala_g = @ALAG,
+                dha_g = @DHAG,
+                epa_g = @EPAG,
+                omega6_g = @Omega6G,
+                aa_g = @AAG,
+                la_g = @LAG,
+
+                cystine_g = @CystineG,
+                histidine_g = @HistidineG,
+                isoleucine_g = @IsoleucineG,
+                leucine_g = @LeucineG,
+                lysine_g = @LysineG,
+                methionine_g = @MethionineG,
+                phenylalanine_g = @PhenylalanineG,
+                protein_g = @ProteinG,
+                threonine_g = @ThreonineG,
+                tryptophan_g = @TryptophanG,
+                tyrosine_g = @TyrosineG,
+                valine_g = @ValineG,
+
+                completed = @Completed
+
+            WHERE
+                entry_date = @EntryDate
+                AND person_id = @PersonId;";
+        }
+
+        /// <summary>
+        /// Generates the SQL query string to retrieve existing Cronometer
+        /// nutrition identifiers for synchronization checks.
+        /// </summary>
+        /// <remarks>
+        /// Constructs a SELECT statement targeting the
+        /// <c>tbl_CronometerNutrition</c> table to fetch record identifiers
+        /// and entry dates for a specific person.
+        /// </remarks>
+        /// <returns>
+        /// A string containing the SQL query for existing
+        /// Cronometer nutrition checks.
+        /// </returns>
+        public string GetCronometerNutritionExistenceCheckSql()
+        {
+            return @"SELECT
+                    cronometer_nutrition_id,
+                    entry_date,
+                    uuid
+                FROM tbl_CronometerNutrition
+                WHERE person_id = @PersonId;";
+        }
+
+        /// <summary>
+        /// Retrieves the SQL query string used to fetch all Cronometer
+        /// nutrition records for a specific person, ordered by entry date descending.
+        /// </summary>
+        /// <returns>
+        /// A SQL select query string targeting the
+        /// <c>tbl_CronometerNutrition</c> table.
+        /// </returns>
+        public string GetCronometerNutritionSql()
+        {
+                return @"SELECT
+            cronometer_nutrition_id,
+            person_id,
+            entry_date,
+
+            energy_kcal,
+            alcohol_g,
+            caffeine_mg,
+            oxalate_mg,
+            phytate_mg,
+            water_g,
+
+            b1_thiamine_mg,
+            b2_riboflavin_mg,
+            b3_niacin_mg,
+            b5_pantothenic_acid_mg,
+            b6_pyridoxine_mg,
+            b12_cobalamin_ug,
+            folate_ug,
+            vitamin_a_ug,
+            vitamin_c_mg,
+            vitamin_d_iu,
+            vitamin_e_mg,
+            vitamin_k_ug,
+
+            calcium_mg,
+            copper_mg,
+            iron_mg,
+            magnesium_mg,
+            manganese_mg,
+            phosphorus_mg,
+            potassium_mg,
+            selenium_ug,
+            sodium_mg,
+            zinc_mg,
+
+            net_carbs_g,
+            carbs_g,
+            fiber_g,
+            insoluble_fiber_g,
+            soluble_fiber_g,
+            starch_g,
+            sugars_g,
+            added_sugars_g,
+
+            fat_g,
+            cholesterol_mg,
+            monounsaturated_g,
+            polyunsaturated_g,
+            saturated_g,
+            trans_fats_g,
+            omega3_g,
+            ala_g,
+            dha_g,
+            epa_g,
+            omega6_g,
+            aa_g,
+            la_g,
+
+            cystine_g,
+            histidine_g,
+            isoleucine_g,
+            leucine_g,
+            lysine_g,
+            methionine_g,
+            phenylalanine_g,
+            protein_g,
+            threonine_g,
+            tryptophan_g,
+            tyrosine_g,
+            valine_g,
+
+            completed
+
+        FROM tbl_CronometerNutrition
+        WHERE person_id = @PersonId
+        ORDER BY entry_date DESC;";
+        }
+
+        /// <summary>
+        /// Retrieves the SQL command string used to delete a specific
+        /// Cronometer nutrition record from the database by its unique identifier.
+        /// </summary>
+        /// <returns>
+        /// A SQL delete command string targeting the
+        /// <c>tbl_CronometerNutrition</c> table.
+        /// </returns>
+        public string GetCronometerNutritionDeleteSql()
+        {
+            return @"DELETE FROM tbl_CronometerNutrition
+             WHERE cronometer_nutrition_id = @id;";
+        }
 
         #endregion
     }

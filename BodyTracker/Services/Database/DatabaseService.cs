@@ -4,6 +4,7 @@ using BodyTracker.Models.Export;
 using BodyTracker.Models.FullBodyMeasurement;
 using BodyTracker.Models.SamsungHealth;
 using BodyTracker.Resources.Languages;
+using BodyTracker.Services.Cronometer;
 using BodyTracker.Services.SamsungHealth;
 using BodyTracker.Services.SamsungHelath;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -1787,6 +1788,457 @@ namespace BodyTracker.Services
 
         #endregion
 
+        #region Cronometer Food Info
+
+        /// <summary>
+        /// Asynchronously synchronizes a collection of Samsung Health food intake records for a specific person into the database, 
+        /// performing bulk insertions for new entries and transactional updatesList for existing records based on unique data identifiers and update timestamps.
+        /// </summary>
+        /// <param name="PersonId">The unique identifier of the person to whom the data belongs.</param>
+        /// <param name="foodInfoList">A collection of <see cref="SamsungFoodIntakeModel"/> objects containing the nutritional data to be stored.</param>
+        /// <param name="progress">An optional progress indicator that reports the percentage of the insertion process.</param>
+        /// <returns>Returns 'true' if the operation completes successfully.</returns>
+        public async Task<bool> UpsertCronometerFoodInfoSqlAsync(
+            int personId,
+            ICollection<CronometerFoodNutritionEntryModel> cronometerFoodNutritionList,
+            IProgress<(double value, string prgressText)>? progress = null)
+        {
+            await using var sqlServerConnection = await OpenConnectionAsync();
+
+            if (!IsConnected)
+                return false;
+
+            try
+            {
+                var dbEntries = new Dictionary<string,
+                    (
+                        int CronometerId,
+                        string Hash,
+                        DateTime EntryDate
+                    )>();
+
+                var csvEntries = new Dictionary<string, CronometerFoodNutritionEntryModel>();
+
+                // Create a dictionary for the CSV file using the data GUID
+                foreach (var cronometerEntries in cronometerFoodNutritionList)
+                {
+                    csvEntries[cronometerEntries.DataUuid] = cronometerEntries;
+                }
+
+                await using var cmd = new MySqlCommand(
+                     DatabaseCommands.GetCronometerNutritionExistenceCheckSql(),
+                     sqlServerConnection);
+
+                cmd.Parameters.AddWithValue("@PersonId", personId);
+
+                await using (var reader = await cmd.ExecuteReaderAsync())
+                {
+                    while (await reader.ReadAsync())
+                    {
+                        var id = reader.GetInt32("cronometer_nutrition_id");
+                        var hash = reader.GetString("uuid");
+                        var start = reader.GetDateTime("entry_date");
+
+                        dbEntries[hash] = (id, hash, start);
+                    }
+                }
+
+                var existingEntries = new Dictionary<string, (
+                    DateTime? EntryDate,
+                    DateTime? UpdateTime)>();
+                
+                await using (var reader = await cmd.ExecuteReaderAsync())
+                {
+                    while (await reader.ReadAsync())
+                    {
+                        existingEntries.Add(
+                            reader.GetString("uuid"),
+                            (
+                               reader.IsDBNull("entry_date")
+                                    ? null
+                                    : reader.GetDateTime("entry_date"),
+                                reader.IsDBNull("update_at")
+                                    ? null
+                                    : reader.GetDateTime("update_at")
+                            ));
+                    }
+                }
+
+                var insertList = new List<CronometerFoodNutritionEntryModel>();
+                var updateList = new List<(int CronometerId, string Hash, CronometerFoodNutritionEntryModel CronometerEntries)>();
+                var deleteList = new List<int>();
+
+                double percentage = 0;
+
+                // Retrieve entries for updating and inserting
+                foreach (var csvItem in csvEntries)
+                {
+                    var hash = csvItem.Key;
+                    var cronometerEntry = csvItem.Value;
+
+                    if (dbEntries.ContainsKey(hash)) continue;
+
+                    var sameStartDate = dbEntries.Values
+                        .FirstOrDefault(x => x.EntryDate == cronometerEntry.Date);
+
+                    if (sameStartDate.CronometerId > 0 && !dbEntries.ContainsKey(hash))
+                    {
+                        updateList.Add(
+                        (
+                            sameStartDate.CronometerId,
+                            hash,
+                            cronometerEntry
+                        ));
+                    }
+
+
+                    else
+                    {
+                        insertList.Add(cronometerEntry);
+                    }
+                }
+
+                // Retrieve entries for deleting
+                foreach (var dbEntry in dbEntries.Values)
+                {
+                    if (!csvEntries.ContainsKey(dbEntry.Hash))
+                    {
+                        deleteList.Add(dbEntry.CronometerId);
+                    }
+                }
+
+                #region Inserts
+
+                await using var transactionInsert =
+                    await sqlServerConnection.BeginTransactionAsync();
+
+                if (insertList.Count > 0)
+                {
+                    var table =
+                        CronometerFoodNutritionDataTable.CreateCronometerNutritionDataTable(
+                            personId,
+                            insertList);
+
+                    await using var commandInsert = new MySqlCommand(
+                        DatabaseCommands.GetCronometerNutritionUpsertSql(),
+                        sqlServerConnection,
+                        (MySqlTransaction)transactionInsert);
+
+                    foreach (DataColumn column in table.Columns)
+                    {
+                        commandInsert.Parameters.Add(
+                            new MySqlParameter(
+                                "@" + column.ColumnName,
+                                DBNull.Value));
+                    }
+
+                    // Verify that all required SQL parameters exist.
+                    if (!commandInsert.Parameters.Contains("@PersonId"))
+                    {
+                        throw new InvalidOperationException(
+                            "SQL parameter '@PersonId' is missing.");
+                    }
+
+                    commandInsert.Prepare();
+
+                    int insertCount = 0;
+
+                    foreach (DataRow row in table.Rows)
+                    {
+                        foreach (DataColumn column in table.Columns)
+                        {
+                            commandInsert.Parameters["@" + column.ColumnName].Value =
+                                row[column];
+                        }
+
+                        await commandInsert.ExecuteNonQueryAsync();
+
+                        insertCount++;
+
+                        if (insertCount % 100 == 0 ||
+                            insertCount == insertList.Count)
+                        {
+                            percentage =
+                                (double)insertCount / insertList.Count * 100;
+
+                            progress?.Report(
+                                (percentage,
+                                 UiStrings.Status_Database_Inserted));
+                        }
+                    }
+                }
+
+                await transactionInsert.CommitAsync();
+
+                #endregion
+
+                #region Updates
+
+                int currentCount = 0;
+                int total = updateList.Count;
+
+                await using var transactionUpdate =
+                    await sqlServerConnection.BeginTransactionAsync();
+
+                foreach (var item in updateList)
+                {
+                    var cronometerEntry = item.CronometerEntries;
+
+                    await using var command = new MySqlCommand(
+                        DatabaseCommands.GetCronometerNutritionUpdateSql(),
+                        sqlServerConnection,
+                        (MySqlTransaction)transactionUpdate);
+
+                    // Identification
+                    command.Parameters.AddWithValue("@PersonId", personId);
+                    command.Parameters.AddWithValue("@EntryDate", cronometerEntry.Date.Date);
+
+
+                    // General
+                    command.Parameters.AddWithValue("@EnergyKcal", (object?)cronometerEntry.EnergyKcal ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@AlcoholG", (object?)cronometerEntry.AlcoholG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@CaffeineMg", (object?)cronometerEntry.CaffeineMg ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@OxalateMg", (object?)cronometerEntry.OxalateMg ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@PhytateMg", (object?)cronometerEntry.PhytateMg ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@WaterG", (object?)cronometerEntry.WaterG ?? DBNull.Value);
+
+                    // Vitamins
+                    command.Parameters.AddWithValue("@B1ThiamineMg", (object?)cronometerEntry   .B1ThiamineMg ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@B2RiboflavinMg", (object?)cronometerEntry.B2RiboflavinMg ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@B3NiacinMg", (object?)cronometerEntry.B3NiacinMg ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@B5PantothenicAcidMg", (object?)cronometerEntry.B5PantothenicAcidMg ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@B6PyridoxineMg", (object?)cronometerEntry.B6PyridoxineMg ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@B12CobalaminUg", (object?)cronometerEntry.B12CobalaminUg ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@FolateUg", (object?)cronometerEntry.FolateUg ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@VitaminAUg", (object?)cronometerEntry.VitaminAUg ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@VitaminCMg", (object?)cronometerEntry.VitaminCMg ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@VitaminDIU", (object?)cronometerEntry.VitaminDIU ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@VitaminEMg", (object?)cronometerEntry.VitaminEMg ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@VitaminKUg", (object?)cronometerEntry.VitaminKUg ?? DBNull.Value);
+
+                    // Minerals
+                    command.Parameters.AddWithValue("@CalciumMg", (object?)cronometerEntry.CalciumMg ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@CopperMg", (object?)cronometerEntry.CopperMg ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@IronMg", (object?)cronometerEntry.IronMg ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@MagnesiumMg", (object?)cronometerEntry.MagnesiumMg ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@ManganeseMg", (object?)cronometerEntry.ManganeseMg ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@PhosphorusMg", (object?)cronometerEntry.PhosphorusMg ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@PotassiumMg", (object?)cronometerEntry.PotassiumMg ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@SeleniumUg", (object?)cronometerEntry.SeleniumUg ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@SodiumMg", (object?)cronometerEntry.SodiumMg ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@ZincMg", (object?)cronometerEntry.ZincMg ?? DBNull.Value);
+
+                    // Carbohydrates
+                    command.Parameters.AddWithValue("@NetCarbsG", (object?)cronometerEntry.NetCarbsG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@CarbsG", (object?)cronometerEntry.CarbsG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@FiberG", (object?)cronometerEntry.FiberG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@InsolubleFiberG", (object?)cronometerEntry.InsolubleFiberG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@SolubleFiberG", (object?)cronometerEntry.SolubleFiberG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@StarchG", (object?)cronometerEntry.StarchG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@SugarsG", (object?)cronometerEntry.SugarsG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@AddedSugarsG", (object?)cronometerEntry.AddedSugarsG ?? DBNull.Value);
+
+                    // Fats
+                    command.Parameters.AddWithValue("@FatG", (object?)cronometerEntry.FatG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@CholesterolMg", (object?)cronometerEntry.CholesterolMg ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@MonounsaturatedG", (object?)cronometerEntry.MonounsaturatedG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@PolyunsaturatedG", (object?)cronometerEntry.PolyunsaturatedG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@SaturatedG", (object?)cronometerEntry.SaturatedG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@TransFatsG", (object?)cronometerEntry.TransFatsG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@Omega3G", (object?)cronometerEntry.Omega3G ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@ALAG", (object?)cronometerEntry.ALAG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@DHAG", (object?)cronometerEntry.DHAG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@EPAG", (object?)cronometerEntry.EPAG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@Omega6G", (object?)cronometerEntry.Omega6G ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@AAG", (object?)cronometerEntry.AAG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@LAG", (object?)cronometerEntry.LAG ?? DBNull.Value);
+
+                    // Amino Acids
+                    command.Parameters.AddWithValue("@CystineG", (object?)cronometerEntry.CystineG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@HistidineG", (object?)cronometerEntry.HistidineG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@IsoleucineG", (object?)cronometerEntry.IsoleucineG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@LeucineG", (object?)cronometerEntry.LeucineG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@LysineG", (object?)cronometerEntry.LysineG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@MethionineG", (object?)cronometerEntry.MethionineG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@PhenylalanineG", (object?)cronometerEntry.PhenylalanineG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@ProteinG", (object?)cronometerEntry.ProteinG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@ThreonineG", (object?)cronometerEntry.ThreonineG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@TryptophanG", (object?)cronometerEntry.TryptophanG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@TyrosineG", (object?)cronometerEntry.TyrosineG ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@ValineG", (object?)cronometerEntry.ValineG ?? DBNull.Value);
+
+                    // Status
+                    command.Parameters.AddWithValue("@Completed", cronometerEntry.Completed);
+
+                    
+                   
+
+                    await command.ExecuteNonQueryAsync();
+
+                    currentCount++;
+
+                    if (currentCount % 100 == 0)
+                    {
+                        percentage =
+                            (double)currentCount / total * 100;
+
+                        progress?.Report(
+                            (percentage,
+                             UiStrings.Status_Database_Updated));
+                    }
+                }
+
+                await transactionUpdate.CommitAsync();
+
+                #endregion
+
+                #region Delete
+
+                int deleteCount = 0;
+
+                await using var transactionDelete =
+                    await sqlServerConnection.BeginTransactionAsync();
+
+                foreach (var foodInfoId in deleteList)
+                {
+                    await using var command = new MySqlCommand(
+                        DatabaseCommands.GetCronometerNutritionDeleteSql(),
+                        sqlServerConnection,
+                        (MySqlTransaction)transactionDelete);
+
+                    command.Parameters.AddWithValue("@id", foodInfoId);
+
+                    await command.ExecuteNonQueryAsync();
+
+                    deleteCount++;
+
+                    if (deleteCount % 100 == 0)
+                    {
+                        percentage =
+                            (double)deleteCount / deleteList.Count * 100;
+
+                        progress?.Report(
+                            (percentage,
+                             UiStrings.Status_Database_Deleted));
+                    }
+                }
+
+                await transactionDelete.CommitAsync();
+
+                #endregion
+
+                percentage = 100;
+
+                progress?.Report((percentage, UiStrings.Status_Database_Finished));
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error Insert Cronometer Food Info Async", ex);
+            }
+        }
+
+        /// <summary>
+        /// Asynchronously retrieves and returns Samsung food info records for a specified person.
+        /// </summary>
+        /// <param name="personId">The unique identifier of the person whose food info records are being requested.</param>
+        /// <returns>A task representing the asynchronous operation, containing a list of <see cref="SamsungFoodInfoModel"/> objects.</returns>
+        public async Task<List<SamsungFoodInfoModel>> GetCronometerFoodInfoSqlAsync(int personId)
+        {
+            var result = new List<SamsungFoodInfoModel>();
+
+            await using var sqlServerConnection = await OpenConnectionAsync();
+
+            if (!IsConnected)
+                return result;
+
+            try
+            {
+                var sqlCommand = new MySqlCommand(
+                    DatabaseCommands.GetSamsungFoodInfoSql(), // Oder der entsprechende Select-Befehl
+                    sqlServerConnection);
+
+                sqlCommand.Parameters.AddWithValue("@PersonId", personId);
+
+                await using var reader = await sqlCommand.ExecuteReaderAsync();
+                result.Clear();
+                while (await reader.ReadAsync())
+                {
+                    result.Add(new SamsungFoodInfoModel
+                    {
+                        FoodInfoID = reader.GetInt32("food_info_id"),
+                        Potassium = reader.IsDBNull("potassium") ? (double?)null : reader.GetDouble("potassium"),
+                        VitaminA = reader.IsDBNull("vitamin_a") ? (double?)null : reader.GetDouble("vitamin_a"),
+                        VitaminC = reader.IsDBNull("vitamin_c") ? (double?)null : reader.GetDouble("vitamin_c"),
+                        VitaminD = reader.IsDBNull("vitamin_d") ? (double?)null : reader.GetDouble("vitamin_d"),
+                        Cholesterol = reader.IsDBNull("cholesterol") ? (double?)null : reader.GetDouble("cholesterol"),
+                        Description = reader.IsDBNull("description") ? null : reader.GetString("description"),
+                        Custom = reader.IsDBNull("custom") ? null : reader.GetString("custom"),
+                        ProviderFoodId = reader.IsDBNull("provider_food_id") ? null : reader.GetString("provider_food_id"),
+                        MetricServingAmount = reader.IsDBNull("metric_serving_amount") ? (double?)null : reader.GetDouble("metric_serving_amount"),
+                        MetricServingUnit = reader.IsDBNull("metric_serving_unit") ? null : reader.GetString("metric_serving_unit"),
+                        Sodium = reader.IsDBNull("sodium") ? (double?)null : reader.GetDouble("sodium"),
+                        DietaryFiber = reader.IsDBNull("dietary_fiber") ? (double?)null : reader.GetDouble("dietary_fiber"),
+                        TotalFat = reader.IsDBNull("total_fat") ? (double?)null : reader.GetDouble("total_fat"),
+                        MonosaturatedFat = reader.IsDBNull("monosaturated_fat") ? (double?)null : reader.GetDouble("monosaturated_fat"),
+                        PolysaturatedFat = reader.IsDBNull("polysaturated_fat") ? (double?)null : reader.GetDouble("polysaturated_fat"),
+                        SaturatedFat = reader.IsDBNull("saturated_fat") ? (double?)null : reader.GetDouble("saturated_fat"),
+                        TransFat = reader.IsDBNull("trans_fat") ? null : reader.GetDouble("trans_fat"),
+                        Protein = reader.IsDBNull("protein") ? (double?)null : reader.GetDouble("protein"),
+                        Iron = reader.IsDBNull("iron") ? (double?)null : reader.GetDouble("iron"),
+                        Sugar = reader.IsDBNull("sugar") ? (double?)null : reader.GetDouble("sugar"),
+                        AddedSugar = reader.IsDBNull("added_sugar") ? (double?)null : reader.GetDouble("added_sugar"),
+                        Calcium = reader.IsDBNull("calcium") ? (double?)null : reader.GetDouble("calcium"),
+                        Calorie = reader.IsDBNull("calorie") ? (double?)null : reader.GetDouble("calorie"),
+                        ServingDescription = reader.IsDBNull("serving_description") ? null : reader.GetString("serving_description"),
+                        InfoProvider = reader.IsDBNull("info_provider") ? null : reader.GetString("info_provider"),
+                        Name = reader.IsDBNull("name") ? null : reader.GetString("name"),
+                        Carbohydrate = reader.IsDBNull("carbohydrate") ? (double?)null : reader.GetDouble("carbohydrate"),
+                        UnitCountPerCalorie = reader.IsDBNull("unit_count_per_calorie") ? (double?)null : reader.GetDouble("unit_count_per_calorie"),
+                        DefaultNumberOfServingUnit = reader.IsDBNull("default_number_of_serving_unit") ? (double?)null : reader.GetDouble("default_number_of_serving_unit"),
+                        DeviceUuid = reader.IsDBNull("device_uuid") ? null : reader.GetString("device_uuid"),
+                        PkgName = reader.IsDBNull("pkg_name") ? null : reader.GetString("pkg_name"),
+                        DataUuid = reader.IsDBNull("data_uuid") ? null : reader.GetString("data_uuid"),
+                        UpdateTime = reader.GetDateTime("update_at"),
+                        CreateTime = reader.GetDateTime("create_at")
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error Get Food Indo Async", ex);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Asynchronously deletes a specific food info record from the database using its unique identifier.
+        /// </summary>
+        /// <param name="foodInfoId">The primary key (ID) of the food info record to be removed.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
+        public async Task GetCronometerFoodInfoDeleteSqlAsync(int foodInfoId)
+        {
+            await using var sqlServerConnection = await OpenConnectionAsync();
+
+            if (!IsConnected) return;
+
+            try
+            {
+                var sqlCommand = new MySqlCommand(DatabaseCommands.GetFoodInfoDeleteSql(), sqlServerConnection);
+                sqlCommand.Parameters.AddWithValue("@id", foodInfoId);
+                await sqlCommand.ExecuteNonQueryAsync();
+            }
+            catch (Exception ex)
+            {
+
+                throw new Exception($"Error Delete Food Info Async: {ex.Message}", ex);
+            }
+        }
+
+        #endregion
+
         #region Samsung Food Nutrtion
 
         /// <summary>
@@ -2295,7 +2747,7 @@ namespace BodyTracker.Services
                         sqlServerConnection,
                         (MySqlTransaction)tx);
 
-                    sqlCommand.Parameters.AddWithValue("@person_id", PersonId);
+                    sqlCommand.Parameters.AddWithValue("@PersonId", PersonId);
 
                     sqlCommand.Parameters.AddWithValue("@LiveDataInternal", (object?)exercise.LiveDataInternal ?? DBNull.Value);
                     sqlCommand.Parameters.AddWithValue("@MissionValue", (object?)exercise.MissionValue ?? DBNull.Value);
@@ -4605,6 +5057,7 @@ namespace BodyTracker.Services
                         string Hash,
                         DateTime StartTime
                     )>();
+
                 var csvEntries = new Dictionary<string, HevyAppCSVModel>();
 
                 // Create a dictionary for the CSV file using the data GUID

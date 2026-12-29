@@ -1,0 +1,330 @@
+﻿<Page x:Class="BodyTracker.Views.Pages.CronometerEntryImportView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:loc="clr-namespace:BodyTracker.Services.Localization"
+      Title="{loc:Translate TitleCronometerExcelImport}">
+
+    <Border Style="{DynamicResource BorderDashboardCardStyle}"
+            Margin="0,10,0,0">
+
+        <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Toolbar -->
+            <StackPanel Grid.Row="0"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Left"
+                        Margin="10">
+
+                <Button Content="📥"
+                        ToolTip="{loc:Translate ToolTipDownloadHevy}"
+                        Command="{Binding CommandDownload}"
+                        Style="{DynamicResource IconStandardButton}" />
+
+                <Button Content="📁"
+                        ToolTip="{loc:Translate ToolTipOpenFileDialog}"
+                        Command="{Binding CommandOpen}"
+                        Style="{DynamicResource IconStandardButton}"/>
+
+                <Button Content="📤"
+                        ToolTip="{loc:Translate ToolTipInsertDatabase}"
+                        Command="{Binding CommandInsert}"
+                        Style="{DynamicResource IconStandardButton}"/>
+
+                <WrapPanel>
+                    <TextBlock Text="{Binding TimeElapse}"
+                               Margin="10"
+                               TextAlignment="Center"
+                               Style="{DynamicResource TextBlockDescribing}"/>
+
+                    <TextBlock Text="{Binding ProgressText}"
+                               TextAlignment="Center"
+                               Style="{DynamicResource TextBlockDescribing}"/>
+                </WrapPanel>
+            </StackPanel>
+
+            <!-- Cronometer Nutrition Data -->
+            <DataGrid Grid.Row="1"
+                      ItemsSource="{Binding CronometerNutritionEntryDatas}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      Margin="10"
+                      Style="{StaticResource DataGrid_Default}">
+
+                <DataGrid.Columns>
+
+                    <!-- General -->
+        
+                    
+                    <DataGridTextColumn Header="{loc:Translate ColDate}"
+                                        Binding="{Binding Date, StringFormat={}{0:yyyy-MM-dd}}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColEnergy}"
+                                        Binding="{Binding EnergyKcal, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColAlcohol}"
+                                        Binding="{Binding AlcoholG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColCaffeine}"
+                                        Binding="{Binding CaffeineMg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColOxalate}"
+                                        Binding="{Binding OxalateMg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColPhytate}"
+                                        Binding="{Binding PhytateMg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColWater}"
+                                        Binding="{Binding WaterG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <!-- Vitamins -->
+                    <DataGridTextColumn Header="{loc:Translate ColVitaminB1}"
+                                        Binding="{Binding B1ThiamineMg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColVitaminB2}"
+                                        Binding="{Binding B2RiboflavinMg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColVitaminB3}"
+                                        Binding="{Binding B3NiacinMg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColVitaminB5}"
+                                        Binding="{Binding B5PantothenicAcidMg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColVitaminB6}"
+                                        Binding="{Binding B6PyridoxineMg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColVitaminB12}"
+                                        Binding="{Binding B12CobalaminUg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColFolate}"
+                                        Binding="{Binding FolateUg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColVitaminA}"
+                                        Binding="{Binding VitaminAUg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColVitaminC}"
+                                        Binding="{Binding VitaminCMg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColVitaminD}"
+                                        Binding="{Binding VitaminDIU, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColVitaminE}"
+                                        Binding="{Binding VitaminEMg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColVitaminK}"
+                                        Binding="{Binding VitaminKUg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <!-- Minerals -->
+                    <DataGridTextColumn Header="{loc:Translate ColCalcium}"
+                                        Binding="{Binding CalciumMg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColCopper}"
+                                        Binding="{Binding CopperMg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColIron}"
+                                        Binding="{Binding IronMg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColMagnesium}"
+                                        Binding="{Binding MagnesiumMg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColManganese}"
+                                        Binding="{Binding ManganeseMg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColPhosphorus}"
+                                        Binding="{Binding PhosphorusMg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColPotassium}"
+                                        Binding="{Binding PotassiumMg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColSelenium}"
+                                        Binding="{Binding SeleniumUg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColSodium}"
+                                        Binding="{Binding SodiumMg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColZinc}"
+                                        Binding="{Binding ZincMg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <!-- Carbohydrates -->
+                    <DataGridTextColumn Header="{loc:Translate ColNetCarbs}"
+                                        Binding="{Binding NetCarbsG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColCarbs}"
+                                        Binding="{Binding CarbsG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColFiber}"
+                                        Binding="{Binding FiberG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColInsolubleFiber}"
+                                        Binding="{Binding InsolubleFiberG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColSolubleFiber}"
+                                        Binding="{Binding SolubleFiberG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColStarch}"
+                                        Binding="{Binding StarchG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColSugars}"
+                                        Binding="{Binding SugarsG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColAddedSugars}"
+                                        Binding="{Binding AddedSugarsG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <!-- Fats -->
+                    <DataGridTextColumn Header="{loc:Translate ColFat}"
+                                        Binding="{Binding FatG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColCholesterol}"
+                                        Binding="{Binding CholesterolMg, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColMonounsaturated}"
+                                        Binding="{Binding MonounsaturatedG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColPolyunsaturated}"
+                                        Binding="{Binding PolyunsaturatedG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColSaturated}"
+                                        Binding="{Binding SaturatedG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColTransFats}"
+                                        Binding="{Binding TransFatsG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColOmega3}"
+                                        Binding="{Binding Omega3G, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColALA}"
+                                        Binding="{Binding ALAG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColDHA}"
+                                        Binding="{Binding DHAG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColEPA}"
+                                        Binding="{Binding EPAG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColOmega6}"
+                                        Binding="{Binding Omega6G, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColAA}"
+                                        Binding="{Binding AAG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColLA}"
+                                        Binding="{Binding LAG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <!-- Amino Acids -->
+                    <DataGridTextColumn Header="{loc:Translate ColCystine}"
+                                        Binding="{Binding CystineG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColHistidine}"
+                                        Binding="{Binding HistidineG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColIsoleucine}"
+                                        Binding="{Binding IsoleucineG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColLeucine}"
+                                        Binding="{Binding LeucineG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColLysine}"
+                                        Binding="{Binding LysineG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColMethionine}"
+                                        Binding="{Binding MethionineG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColPhenylalanine}"
+                                        Binding="{Binding PhenylalanineG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColProtein}"
+                                        Binding="{Binding ProteinG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColThreonine}"
+                                        Binding="{Binding ThreonineG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColTryptophan}"
+                                        Binding="{Binding TryptophanG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColTyrosine}"
+                                        Binding="{Binding TyrosineG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColValine}"
+                                        Binding="{Binding ValineG, StringFormat=F2}"
+                                        Width="Auto"/>
+
+                    <!-- Status -->
+                    <DataGridCheckBoxColumn Header="{loc:Translate ColCompleted}"
+                                            Binding="{Binding Completed}"
+                                            Width="Auto"/>
+
+                    <DataGridTextColumn Header="{loc:Translate ColDataUuidCap}"
+                                Binding="{Binding DataUuid}"
+                                Width="Auto"/>
+
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </Border>
+</Page>
