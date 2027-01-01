@@ -1,8 +1,16 @@
 ﻿using CsvHelper.Configuration.Attributes;
 using System;
 
+/// <summary>
+/// Represents a nutrition entry from Cronometer.
+/// </summary>
 public class CronometerFoodNutritionEntryModel
 {
+
+    /// <summary>
+    /// Gets or sets the unique cronometer nutrition record identifier.
+    /// </summary>
+    public int? CronometerNutritionId { get; set; }
 
     /// <summary>
     /// Gets or sets the date associated with the nutrition entry.

@@ -230,7 +230,7 @@ namespace BodyTracker.Services.Cronometer
                     new() { Name = "Your Account" }).ClickAsync();
 
                 await _page.GetByRole(
-                    AriaRole.Link,
+                    AriaRole.Button,
                     new() { Name = "Export Data" }).ClickAsync();
 
                 var exportDataClicked = new TaskCompletionSource<bool>();

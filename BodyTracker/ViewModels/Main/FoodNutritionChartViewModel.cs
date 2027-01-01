@@ -24,12 +24,14 @@ namespace BodyTracker.ViewModels.Main
     public partial class FoodNutritionChartViewModel : ObservableObject, IDisposable
     {
         /// <summary>
-        /// 
+        /// A private, read-only reference to the <see cref="DatabaseService"/>.
+        /// This service acts as the primary data gateway for all persistence 
+        /// operations initiated by the ViewModel.
         /// </summary>
         private readonly DatabaseService databaseService;
         
         /// <summary>
-        /// 
+        /// A private list that holds all Samsung food nutrition models.
         /// </summary>
         private List<SamsungFoodNutritionModel> data;
 
@@ -220,47 +222,47 @@ namespace BodyTracker.ViewModels.Main
         /// <summary>Gets or sets a value indicating whether the potassium trend line is displayed.</summary>
         [ObservableProperty] private bool showKaliumTrend = false;
 
-        /// <summary>
-        /// Gets or sets the start date of the filtering window for chart data.
-        /// </summary>
-        [ObservableProperty]
-        private DateTime startDate;
+    /// <summary>
+    /// Gets or sets the start date of the filtering window for chart data.
+    /// </summary>
+    [ObservableProperty]
+    private DateTime startDate;
 
-        /// <summary>
-        /// Gets or sets the end date of the filtering window for chart data.
-        /// </summary>
-        [ObservableProperty]
-        private DateTime endDate;
+    /// <summary>
+    /// Gets or sets the end date of the filtering window for chart data.
+    /// </summary>
+    [ObservableProperty]
+    private DateTime endDate;
 
-        /// <summary>The earliest recorded measurement date available in the dataset.</summary>
-        public DateTime minMeasurementsDate;
+    /// <summary>The earliest recorded measurement date available in the dataset.</summary>
+    public DateTime minMeasurementsDate;
 
-        /// <summary>The latest recorded measurement date available in the dataset.</summary>
-        public DateTime maxMeasurementsDate;
+    /// <summary>The latest recorded measurement date available in the dataset.</summary>
+    public DateTime maxMeasurementsDate;
 
-        /// <summary>
-        /// Gets or sets the fraction parameter used for Local Regression (LOESS) smoothing curves.
-        /// </summary>
-        [ObservableProperty] private double loessFraction = 0.5;
+    /// <summary>
+    /// Gets or sets the fraction parameter used for Local Regression (LOESS) smoothing curves.
+    /// </summary>
+    [ObservableProperty] private double loessFraction = 0.5;
 
 
-        /// <summary>Gets the command to refresh chart data from the database.</summary>
-        public IAsyncRelayCommand CommandRefreshAsync { get; }
+    /// <summary>Gets the command to refresh chart data from the database.</summary>
+    public IAsyncRelayCommand CommandRefreshAsync { get; }
 
-        /// <summary>Gets the command to reload and recompute all chart views.</summary>
-        public IAsyncRelayCommand CommandReloadChartsAsync { get; }
+    /// <summary>Gets the command to reload and recompute all chart views.</summary>
+    public IAsyncRelayCommand CommandReloadChartsAsync { get; }
 
-        /// <summary>Gets the command to set the date filter to the current year.</summary>
-        public IRelayCommand CommandSetActualYear { get; }
+    /// <summary>Gets the command to set the date filter to the current year.</summary>
+    public IRelayCommand CommandSetActualYear { get; }
 
-        /// <summary>Gets the command to set the date filter to the current month.</summary>
-        public IRelayCommand CommandSetActualMonth { get; }
+    /// <summary>Gets the command to set the date filter to the current month.</summary>
+    public IRelayCommand CommandSetActualMonth { get; }
 
-        /// <summary>Gets the command to set the date filter to the current calendar week.</summary>
-        public IRelayCommand CommandSetActualWeek { get; }
+    /// <summary>Gets the command to set the date filter to the current calendar week.</summary>
+    public IRelayCommand CommandSetActualWeek { get; }
 
-        /// <summary>Gets the command to expand the date filter to show all available data records.</summary>
-        public IRelayCommand CommandShowAllData { get; }
+    /// <summary>Gets the command to expand the date filter to show all available data records.</summary>
+    public IRelayCommand CommandShowAllData { get; }
 
         private static int strokeThickness = 2;
         private static int geometrySize = 0;

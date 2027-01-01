@@ -19,7 +19,7 @@ namespace BodyTracker.Services.Cronometer
         {
             var table = new DataTable();
 
-            // Exact parameter names and order as defined in GetCronometerNutritionUpsertSql().
+            // Exact parameter names and order as defined in GetCronometerNutritionInsertSql().
             // The auto-increment primary key is intentionally excluded.
 
             // General
@@ -100,6 +100,7 @@ namespace BodyTracker.Services.Cronometer
 
             // Status
             table.Columns.Add("Completed", typeof(bool));
+            table.Columns.Add("DataUuid", typeof(string));
 
             foreach (var item in nutritionEntries)
             {
@@ -183,11 +184,13 @@ namespace BodyTracker.Services.Cronometer
 
                 // Status
                 row["Completed"] = item.Completed;
+                row["DataUuid"] = item.DataUuid;
 
                 table.Rows.Add(row);
             }
 
             return table;
         }
+
     }
 }

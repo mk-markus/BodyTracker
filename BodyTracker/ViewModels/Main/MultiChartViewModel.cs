@@ -110,12 +110,7 @@ namespace BodyTracker.ViewModels
         /// <summary>
         /// Stores the view instance responsible for rendering and displaying food and nutritional information charts.
         /// </summary>
-        private FoodInfoChartView foodInfoChartView;
-
-        /// <summary>
-        /// Stores the view instance responsible for rendering and displaying food and nutritional information charts.
-        /// </summary>
-        private FoodNutritionChartView foodNutritionChartView;
+        private CronometerNutritionChartView cronometerNutritionChartView;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MultiChartViewModel"/> class with the specified main window shell and database service.
@@ -206,25 +201,12 @@ namespace BodyTracker.ViewModels
         /// <summary>
         /// Asynchronously navigates to the food information charts view.
         /// </summary>
-        /// <remarks>Instantiates the food information charts page and sets it as the active content page.</remarks>
-        /// <returns>A task representing the asynchronous operation.</returns>
-        private async Task ShowFoodInfoAsync()
-        {
-            if (foodInfoChartView == null) foodInfoChartView = new FoodInfoChartView(databaseService);
-            CurrentPage = foodInfoChartView;
-
-        }
-
-
-        /// <summary>
-        /// Asynchronously navigates to the food information charts view.
-        /// </summary>
         /// <remarks>Instantiates the food nutrition charts page and sets it as the active content page.</remarks>
         /// <returns>A task representing the asynchronous operation.</returns>
         private async Task ShowNutritionInfoAsync()
         {
-            if (foodNutritionChartView == null) foodNutritionChartView = new FoodNutritionChartView(databaseService);
-            CurrentPage = foodNutritionChartView;
+            if (cronometerNutritionChartView == null) cronometerNutritionChartView = new CronometerNutritionChartView(databaseService);
+            CurrentPage = cronometerNutritionChartView;
 
         }
 

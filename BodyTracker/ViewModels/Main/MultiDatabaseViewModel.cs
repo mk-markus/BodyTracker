@@ -53,12 +53,6 @@ namespace BodyTracker.ViewModels.Main
         public IAsyncRelayCommand CommandShowFoodIntakeEntryView { get; }
 
         /// <summary>
-        /// Gets the command responsible for navigating to the food intake import view.
-        /// </summary>
-        /// <remarks>Triggers an asynchronous page transition to display the nutritional and food info logging import interface.</remarks>
-        public IAsyncRelayCommand CommandShowFoodInfoEntryView { get; }
-
-        /// <summary>
         /// Gets the command responsible for navigating to the Hevy app workout data import view.
         /// </summary>
         /// <remarks>Triggers an asynchronous page transition to display the Hevy workout tracking data import interface.</remarks>
@@ -98,14 +92,7 @@ namespace BodyTracker.ViewModels.Main
         /// A cached instance of the food intake import page.
         /// </summary>
         /// <remarks>Maintains a single instance in memory to preserve state and avoid redundant instantiation overhead during navigation.</remarks>
-        private DBEntryFoodIntakeView dBEntryFoodIntakeView;
-
-
-        /// <summary>
-        /// A cached instance of the food info import page.
-        /// </summary>
-        /// <remarks>Maintains a single instance in memory to preserve state and avoid redundant instantiation overhead during navigation.</remarks>
-        private DBEntryFoodInfoView dBEntryFoodInfoView;
+        private DBEntryCronometerNutritionView dBEntryCronometerNutritionView;
 
         /// <summary>
         /// A cached instance of the Hevy app data import page.
@@ -133,11 +120,6 @@ namespace BodyTracker.ViewModels.Main
 
 
         /// <summary>
-        /// Default Searching Path for the import files
-        /// </summary>
-        private string searchPath = "\\\\192.168.178.9\\Handy\\Documents\\BodyTracker_Interface";
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="MultiImportViewModel"/> class with the specified main window shell and database service.
         /// </summary>
         /// <remarks>Assigns window and database dependencies, initializes import navigation commands, and loads the default food intake import view upon startup.</remarks>
@@ -152,8 +134,6 @@ namespace BodyTracker.ViewModels.Main
             CommandShowStepTrendEntryView = new AsyncRelayCommand(ShowDBEntryStepTrendViewAsync);
 
             CommandShowFoodIntakeEntryView = new AsyncRelayCommand(ShowDBEntryFoodIntakeViewAsync);
-
-            CommandShowFoodInfoEntryView = new AsyncRelayCommand(ShowDBEntryFoodInfoViewAsync);
 
             CommandShowHevyAppEntryView = new AsyncRelayCommand(ShowDBEntryHevyAppViewAsync);
 
@@ -200,20 +180,10 @@ namespace BodyTracker.ViewModels.Main
         /// <returns>A task representing the asynchronous operation.</returns>
         private async Task ShowDBEntryFoodIntakeViewAsync()
         {
-            if (dBEntryFoodIntakeView == null) dBEntryFoodIntakeView = new DBEntryFoodIntakeView(databaseService);
-            CurrentPage = dBEntryFoodIntakeView;
+            if (dBEntryCronometerNutritionView == null) dBEntryCronometerNutritionView = new DBEntryCronometerNutritionView(databaseService);
+            CurrentPage = dBEntryCronometerNutritionView;
         }
 
-        /// <summary>
-        /// Asynchronously navigates to the food intake import view.
-        /// </summary>
-        /// <remarks>Instantiates the food intake import page lazily if not already cached, and sets it as the active content page.</remarks>
-        /// <returns>A task representing the asynchronous operation.</returns>
-        private async Task ShowDBEntryFoodInfoViewAsync()
-        {
-            if (dBEntryFoodInfoView == null) dBEntryFoodInfoView = new DBEntryFoodInfoView(databaseService);
-            CurrentPage = dBEntryFoodInfoView;
-        }
 
         /// <summary>
         /// Asynchronously navigates to the exercise import view.

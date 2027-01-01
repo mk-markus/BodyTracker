@@ -1,5 +1,4 @@
-﻿using BodyTracker.Models;
-using BodyTracker.Resources.Languages;
+﻿using BodyTracker.Resources.Languages;
 using BodyTracker.Services;
 using BodyTracker.Services.Cronometer;
 using BodyTracker.Services.WorkoutLog;
@@ -14,7 +13,6 @@ using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Threading;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace BodyTracker.ViewModels
 {
@@ -127,7 +125,6 @@ namespace BodyTracker.ViewModels
         {
             this.databaseService = databaseService;
 
-            CommandRefresh = new AsyncRelayCommand(RefreshAsync);
             CommandDownload = new AsyncRelayCommand(DownloadFromCronometerAsync);
             CommandOpen = new AsyncRelayCommand(OpenAsync);
             CommandInsert = new AsyncRelayCommand(InsertAsync);
@@ -183,69 +180,6 @@ namespace BodyTracker.ViewModels
             {
                 IsLoading = false;
             }
-        }
-
-        /// <summary>
-        /// Asynchronously auto load a CSV export file, then parses and imports the data entries while updating progress indicators.
-        /// </summary>
-        /// <returns>A task representing the asynchronous operation.</returns>
-        private async Task RefreshAsync()
-        {
-            //try
-            //{
-
-            //    var settings = appSettingsService.LoadConfigurationFile();
-
-            //    var path = await Task.Run(() =>
-            //    {
-            //        if (!Directory.Exists(settings.DefaultImportFolder))
-            //        {
-            //            throw new Exception($"The folder '{settings.DefaultImportFolder}' could not be reached.");
-            //        }
-            //        return Directory.GetFiles(settings.DefaultImportFolder, $"*{searchTerm}*");
-            //    });
-
-            //    if (!path.Any())
-            //    {
-            //        GeneralInfoMessage = UiStrings.Info_FileImport_NoFilesFound;
-            //        return;
-            //    }
-
-            //    if (path.Count() > 1)
-            //    {
-            //        GeneralInfoMessage = UiStrings.Info_FileImport_MultipleFound;
-            //        _ = OpenAsync();
-            //        return;
-            //    }
-            //    else filePath = path[0];
-
-
-            //    IsLoading = true;
-            //    ProgressValue = 0;
-
-            //    var progress = new Progress<double>(value =>
-            //    {
-            //        ProgressValue = value;
-            //        ProgressText = $"{UiStrings.Status_FileImport_Progress} {value:F0}%"; ;
-            //    });
-
-            //    var list = await SamsungDataCsvExtractor.ParseFoodIntakeAsync(
-            //        filePath,
-            //        progress,
-            //        new Progress<string>(text => ProgressText = text));
-
-            //    FoodIntakeDatas = new ObservableCollection<SamsungFoodIntakeModel>(list);
-
-            //    ProgressText = $"{UiStrings.Status_FileImport_Count} {list.Count}";
-            //}
-            //catch (Exception ex)
-            //{
-            //    GeneralInfoMessage = $"Error - use the correct file: {ex.Message}";
-            //}
-            //finally
-            //{
-            //    IsLoading = false;
-            //}
         }
 
         /// <summary>

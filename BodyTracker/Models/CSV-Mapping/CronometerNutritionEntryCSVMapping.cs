@@ -1,7 +1,13 @@
 ﻿using CsvHelper.Configuration;
 
+/// <summary>
+/// Represents the CSV mapping configuration for CronometerFoodNutritionEntryModel.
+/// </summary>
 public sealed class CronometerNutritionEntryCSVMapping : ClassMap<CronometerFoodNutritionEntryModel>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CronometerNutritionEntryCSVMapping"/> class.
+    /// </summary>
     public CronometerNutritionEntryCSVMapping()
     {
         Map(m => m.Date).Name("Date");

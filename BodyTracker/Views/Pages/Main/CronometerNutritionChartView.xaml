@@ -1,0 +1,913 @@
+﻿<Page x:Class="BodyTracker.Views.Pages.Main.CronometerNutritionChartView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:loc="clr-namespace:BodyTracker.Services.Localization"
+      mc:Ignorable="d"
+      d:DesignHeight="1000"
+      d:DesignWidth="1500"
+      Title="Cronometer Nutrition">
+
+    <Page.Resources>
+
+        <!-- Shared chart card layout -->
+        <Style x:Key="CronometerChartCardStyle"
+               TargetType="Border"
+               BasedOn="{StaticResource BorderDashboardCardStyle}">
+            <Setter Property="Margin" Value="6"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="MinHeight" Value="300"/>
+        </Style>
+
+        <Style x:Key="CronometerChartTitleStyle"
+               TargetType="TextBlock"
+               BasedOn="{StaticResource TextBlockDashBoardTitle}">
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+
+        <Style x:Key="CronometerChartStyle"
+               TargetType="{x:Type lvc:CartesianChart}">
+            <Setter Property="LegendPosition" Value="Hidden"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="MinHeight" Value="250"/>
+        </Style>
+
+        <Style x:Key="CronometerCheckBoxStyle"
+               TargetType="CheckBox"
+               BasedOn="{StaticResource StandardCheckBox}">
+            <Setter Property="Margin" Value="0,4,12,4"/>
+        </Style>
+
+    </Page.Resources>
+
+    <Grid Margin="0,10,0,0">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ====================================================== -->
+        <!-- CONTROLS -->
+        <!-- ====================================================== -->
+
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Date filters -->
+            <Border Grid.Column="0"
+                    Style="{StaticResource BorderDashboardCardStyle}"
+                    Padding="12"
+                    Margin="0,0,6,0">
+
+                <StackPanel>
+
+                    <TextBlock Text="{loc:Translate LblTimespan}"
+                               Style="{DynamicResource TextBlockDashBoardTitle}"
+                               Margin="0,0,0,10"/>
+
+                    <WrapPanel>
+
+                        <TextBlock Text="{loc:Translate LblFrom}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,8,0"
+                                   Style="{DynamicResource TextBlockDescribing}"/>
+
+                        <DatePicker SelectedDate="{Binding StartDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                    Style="{DynamicResource ModernFlatDatePicker}"/>
+
+                        <TextBlock Text="{loc:Translate LblTo}"
+                                   VerticalAlignment="Center"
+                                   Margin="12,0,8,0"
+                                   Style="{DynamicResource TextBlockDescribing}"/>
+
+                        <DatePicker SelectedDate="{Binding EndDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                    Style="{DynamicResource ModernFlatDatePicker}"/>
+
+                        <ToggleButton x:Name="DateShortCuts"
+                                      Content="{loc:Translate BtnQuickRanges}"
+                                      ToolTip="{loc:Translate ToolTipQuickRanges}"
+                                      Style="{DynamicResource ModernStandardToggleButton}"
+                                      Margin="12,0,0,0"/>
+
+                        <Popup PlacementTarget="{Binding ElementName=DateShortCuts}"
+                               Placement="Bottom"
+                               StaysOpen="False"
+                               AllowsTransparency="True"
+                               IsOpen="{Binding IsChecked, ElementName=DateShortCuts}">
+
+                            <Border Style="{DynamicResource BorderPopupDownCardStyle}"
+                                    MinWidth="140">
+
+                                <StackPanel>
+
+                                    <Button Content="{loc:Translate BtnYear}"
+                                            Command="{Binding CommandSetActualYear}"
+                                            Style="{StaticResource ModernStandardButton}"/>
+
+                                    <Button Content="{loc:Translate BtnMonth}"
+                                            Command="{Binding CommandSetActualMonth}"
+                                            Style="{StaticResource ModernStandardButton}"
+                                            Margin="0,5,0,0"/>
+
+                                    <Button Content="{loc:Translate BtnWeek}"
+                                            Command="{Binding CommandSetActualWeek}"
+                                            Style="{StaticResource ModernStandardButton}"
+                                            Margin="0,5,0,0"/>
+
+                                    <Button Content="{loc:Translate BtnAllTime}"
+                                            Command="{Binding CommandShowAllData}"
+                                            Style="{StaticResource ModernStandardButton}"
+                                            Margin="0,5,0,0"/>
+
+                                </StackPanel>
+                            </Border>
+                        </Popup>
+
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Chart settings -->
+            <Border Grid.Column="1"
+                    Style="{StaticResource BorderDashboardCardStyle}"
+                    Padding="12"
+                    Margin="6,0,0,0">
+
+                <StackPanel>
+
+                    <TextBlock Text="{loc:Translate LblSeriesVisibility}"
+                               Style="{DynamicResource TextBlockDashBoardTitle}"
+                               Margin="0,0,0,10"/>
+
+                    <WrapPanel>
+
+                        <ToggleButton x:Name="SeriesButton"
+                                      Content="{loc:Translate BtnShowMeasurements}"
+                                      ToolTip="{loc:Translate ToolTipShowMeasurements}"
+                                      Style="{DynamicResource ModernStandardToggleButton}"
+                                      Margin="0,0,10,0"/>
+
+                        <ToggleButton x:Name="TrendSeriesButton"
+                                      Content="{loc:Translate BtnShowTrends}"
+                                      ToolTip="{loc:Translate ToolTipShowTrends}"
+                                      Style="{DynamicResource ModernStandardToggleButton}"
+                                      Margin="0,0,10,0"/>
+
+                        <Button Content="🔄"
+                                ToolTip="{loc:Translate ToolTipRefreshDatabaseDatas}"
+                                Command="{Binding CommandRefreshAsync}"
+                                Style="{DynamicResource IconStandardButton}"/>
+
+                    </WrapPanel>
+
+                    <!-- Measurement visibility -->
+                    <Popup PlacementTarget="{Binding ElementName=SeriesButton}"
+                           Placement="Bottom"
+                           StaysOpen="False"
+                           AllowsTransparency="True"
+                           IsOpen="{Binding IsChecked, ElementName=SeriesButton}">
+
+                        <Border Style="{DynamicResource BorderPopupDownCardStyle}"
+                                MinWidth="260"
+                                MaxHeight="450">
+
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+
+                                    <CheckBox Content="{loc:Translate ColEnergy}" IsChecked="{Binding ShowCalories}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColProtein}" IsChecked="{Binding ShowProtein}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColCarbs}" IsChecked="{Binding ShowCarbs}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColFat}" IsChecked="{Binding ShowFat}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColAlcohol}" IsChecked="{Binding ShowAlcohol}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColCaffeine}" IsChecked="{Binding ShowCaffeine}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColOxalate}" IsChecked="{Binding ShowOxalate}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColPhytate}" IsChecked="{Binding ShowPhytate}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColWater}" IsChecked="{Binding ShowWater}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+
+                                    <Separator Margin="0,8"/>
+
+                                    <CheckBox Content="{loc:Translate ColVitaminB1}" IsChecked="{Binding ShowVitaminB1}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColVitaminB2}" IsChecked="{Binding ShowVitaminB2}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColVitaminB3}" IsChecked="{Binding ShowVitaminB3}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColVitaminB5}" IsChecked="{Binding ShowVitaminB5}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColVitaminB6}" IsChecked="{Binding ShowVitaminB6}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColVitaminB12}" IsChecked="{Binding ShowVitaminB12}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColFolate}" IsChecked="{Binding ShowFolate}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColVitaminA}" IsChecked="{Binding ShowVitaminA}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColVitaminC}" IsChecked="{Binding ShowVitaminC}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColVitaminD}" IsChecked="{Binding ShowVitaminD}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColVitaminE}" IsChecked="{Binding ShowVitaminE}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColVitaminK}" IsChecked="{Binding ShowVitaminK}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+
+                                    <Separator Margin="0,8"/>
+
+                                    <CheckBox Content="{loc:Translate ColCalcium}" IsChecked="{Binding ShowCalcium}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColCopper}" IsChecked="{Binding ShowCopper}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColIron}" IsChecked="{Binding ShowIron}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColMagnesium}" IsChecked="{Binding ShowMagnesium}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColManganese}" IsChecked="{Binding ShowManganese}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColPhosphorus}" IsChecked="{Binding ShowPhosphorus}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColPotassium}" IsChecked="{Binding ShowKalium}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColSelenium}" IsChecked="{Binding ShowSelenium}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColSodium}" IsChecked="{Binding ShowNatrium}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColZinc}" IsChecked="{Binding ShowZinc}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+
+                                    <Separator Margin="0,8"/>
+
+                                    <CheckBox Content="{loc:Translate ColNetCarbs}" IsChecked="{Binding ShowNetCarbs}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColFiber}" IsChecked="{Binding ShowFiber}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColInsolubleFiber}" IsChecked="{Binding ShowInsolubleFiber}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColSolubleFiber}" IsChecked="{Binding ShowSolubleFiber}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColStarch}" IsChecked="{Binding ShowStarch}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColSugars}" IsChecked="{Binding ShowSugars}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColAddedSugars}" IsChecked="{Binding ShowAddedSugars}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+
+                                    <Separator Margin="0,8"/>
+
+                                    <CheckBox Content="{loc:Translate ColCholesterol}" IsChecked="{Binding ShowCholesterol}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColMonounsaturated}" IsChecked="{Binding ShowMonounsaturated}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColPolyunsaturated}" IsChecked="{Binding ShowPolyunsaturated}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColSaturated}" IsChecked="{Binding ShowSaturated}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColTransFats}" IsChecked="{Binding ShowTransFats}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColOmega3}" IsChecked="{Binding ShowOmega3}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColALA}" IsChecked="{Binding ShowALA}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColDHA}" IsChecked="{Binding ShowDHA}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColEPA}" IsChecked="{Binding ShowEPA}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColOmega6}" IsChecked="{Binding ShowOmega6}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColAA}" IsChecked="{Binding ShowAA}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColLA}" IsChecked="{Binding ShowLA}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+
+                                    <Separator Margin="0,8"/>
+
+                                    <CheckBox Content="{loc:Translate ColCystine}" IsChecked="{Binding ShowCystine}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColHistidine}" IsChecked="{Binding ShowHistidine}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColIsoleucine}" IsChecked="{Binding ShowIsoleucine}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColLeucine}" IsChecked="{Binding ShowLeucine}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColLysine}" IsChecked="{Binding ShowLysine}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColMethionine}" IsChecked="{Binding ShowMethionine}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColPhenylalanine}" IsChecked="{Binding ShowPhenylalanine}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColThreonine}" IsChecked="{Binding ShowThreonine}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColTryptophan}" IsChecked="{Binding ShowTryptophan}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColTyrosine}" IsChecked="{Binding ShowTyrosine}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColValine}" IsChecked="{Binding ShowValine}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+                    </Popup>
+
+                    <!-- Trend visibility -->
+                    <Popup PlacementTarget="{Binding ElementName=TrendSeriesButton}"
+                           Placement="Bottom"
+                           StaysOpen="False"
+                           AllowsTransparency="True"
+                           IsOpen="{Binding IsChecked, ElementName=TrendSeriesButton}">
+
+                        <Border Style="{DynamicResource BorderPopupDownCardStyle}"
+                                MinWidth="260"
+                                MaxHeight="450">
+
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+
+                                    <CheckBox Content="{loc:Translate ColEnergy}" IsChecked="{Binding ShowCaloriesTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColProtein}" IsChecked="{Binding ShowProteinTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColCarbs}" IsChecked="{Binding ShowCarbsTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColFat}" IsChecked="{Binding ShowFatTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColAlcohol}" IsChecked="{Binding ShowAlcoholTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColCaffeine}" IsChecked="{Binding ShowCaffeineTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColOxalate}" IsChecked="{Binding ShowOxalateTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColPhytate}" IsChecked="{Binding ShowPhytateTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColWater}" IsChecked="{Binding ShowWaterTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+
+                                    <Separator Margin="0,8"/>
+
+                                    <CheckBox Content="{loc:Translate ColVitaminB1}" IsChecked="{Binding ShowVitaminB1Trend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColVitaminB2}" IsChecked="{Binding ShowVitaminB2Trend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColVitaminB3}" IsChecked="{Binding ShowVitaminB3Trend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColVitaminB5}" IsChecked="{Binding ShowVitaminB5Trend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColVitaminB6}" IsChecked="{Binding ShowVitaminB6Trend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColVitaminB12}" IsChecked="{Binding ShowVitaminB12Trend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColFolate}" IsChecked="{Binding ShowFolateTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColVitaminA}" IsChecked="{Binding ShowVitaminATrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColVitaminC}" IsChecked="{Binding ShowVitaminCTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColVitaminD}" IsChecked="{Binding ShowVitaminDTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColVitaminE}" IsChecked="{Binding ShowVitaminETrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColVitaminK}" IsChecked="{Binding ShowVitaminKTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+
+                                    <Separator Margin="0,8"/>
+
+                                    <CheckBox Content="{loc:Translate ColCalcium}" IsChecked="{Binding ShowCalciumTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColCopper}" IsChecked="{Binding ShowCopperTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColIron}" IsChecked="{Binding ShowIronTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColMagnesium}" IsChecked="{Binding ShowMagnesiumTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColManganese}" IsChecked="{Binding ShowManganeseTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColPhosphorus}" IsChecked="{Binding ShowPhosphorusTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColPotassium}" IsChecked="{Binding ShowKaliumTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColSelenium}" IsChecked="{Binding ShowSeleniumTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColSodium}" IsChecked="{Binding ShowNatriumTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColZinc}" IsChecked="{Binding ShowZincTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+
+                                    <Separator Margin="0,8"/>
+
+                                    <CheckBox Content="{loc:Translate ColNetCarbs}" IsChecked="{Binding ShowNetCarbsTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColFiber}" IsChecked="{Binding ShowFiberTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColInsolubleFiber}" IsChecked="{Binding ShowInsolubleFiberTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColSolubleFiber}" IsChecked="{Binding ShowSolubleFiberTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColStarch}" IsChecked="{Binding ShowStarchTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColSugars}" IsChecked="{Binding ShowSugarsTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColAddedSugars}" IsChecked="{Binding ShowAddedSugarsTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+
+                                    <Separator Margin="0,8"/>
+
+                                    <CheckBox Content="{loc:Translate ColCholesterol}" IsChecked="{Binding ShowCholesterolTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColMonounsaturated}" IsChecked="{Binding ShowMonounsaturatedTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColPolyunsaturated}" IsChecked="{Binding ShowPolyunsaturatedTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColSaturated}" IsChecked="{Binding ShowSaturatedTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColTransFats}" IsChecked="{Binding ShowTransFatsTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColOmega3}" IsChecked="{Binding ShowOmega3Trend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColALA}" IsChecked="{Binding ShowALATrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColDHA}" IsChecked="{Binding ShowDHATrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColEPA}" IsChecked="{Binding ShowEPATrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColOmega6}" IsChecked="{Binding ShowOmega6Trend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColAA}" IsChecked="{Binding ShowAATrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColLA}" IsChecked="{Binding ShowLATrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+
+                                    <Separator Margin="0,8"/>
+
+                                    <CheckBox Content="{loc:Translate ColCystine}" IsChecked="{Binding ShowCystineTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColHistidine}" IsChecked="{Binding ShowHistidineTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColIsoleucine}" IsChecked="{Binding ShowIsoleucineTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColLeucine}" IsChecked="{Binding ShowLeucineTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColLysine}" IsChecked="{Binding ShowLysineTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColMethionine}" IsChecked="{Binding ShowMethionineTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColPhenylalanine}" IsChecked="{Binding ShowPhenylalanineTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColThreonine}" IsChecked="{Binding ShowThreonineTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColTryptophan}" IsChecked="{Binding ShowTryptophanTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColTyrosine}" IsChecked="{Binding ShowTyrosineTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+                                    <CheckBox Content="{loc:Translate ColValine}" IsChecked="{Binding ShowValineTrend}" Command="{Binding CommandReloadChartsAsync}" Style="{StaticResource CronometerCheckBoxStyle}"/>
+
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+                    </Popup>
+
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- ====================================================== -->
+        <!-- GROUPED CHARTS -->
+        <!-- ====================================================== -->
+
+        <TabControl Grid.Row="1">
+
+            <!-- ================================================== -->
+            <!-- GENERAL -->
+            <!-- ================================================== -->
+
+            <TabItem Header="Übersicht">
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+
+                    <UniformGrid Columns="2">
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColEnergy}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesCalories}" XAxes="{Binding XAxesCalories}" YAxes="{Binding YAxesCalories}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColProtein}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesProtein}" XAxes="{Binding XAxesProtein}" YAxes="{Binding YAxesProtein}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColCarbs}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesCarbs}" XAxes="{Binding XAxesCarbs}" YAxes="{Binding YAxesCarbs}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColFat}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesFat}" XAxes="{Binding XAxesFat}" YAxes="{Binding YAxesFat}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColWater}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesWater}" XAxes="{Binding XAxesWater}" YAxes="{Binding YAxesWater}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColAlcohol}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesAlcohol}" XAxes="{Binding XAxesAlcohol}" YAxes="{Binding YAxesAlcohol}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColCaffeine}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesCaffeine}" XAxes="{Binding XAxesCaffeine}" YAxes="{Binding YAxesCaffeine}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColOxalate}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesOxalate}" XAxes="{Binding XAxesOxalate}" YAxes="{Binding YAxesOxalate}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColPhytate}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesPhytate}" XAxes="{Binding XAxesPhytate}" YAxes="{Binding YAxesPhytate}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                    </UniformGrid>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ================================================== -->
+            <!-- VITAMINS -->
+            <!-- ================================================== -->
+
+            <TabItem Header="Vitamine">
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+
+                    <UniformGrid Columns="2">
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColVitaminB1}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesVitaminB1}" XAxes="{Binding XAxesVitaminB1}" YAxes="{Binding YAxesVitaminB1}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColVitaminB2}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesVitaminB2}" XAxes="{Binding XAxesVitaminB2}" YAxes="{Binding YAxesVitaminB2}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColVitaminB3}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesVitaminB3}" XAxes="{Binding XAxesVitaminB3}" YAxes="{Binding YAxesVitaminB3}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColVitaminB5}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesVitaminB5}" XAxes="{Binding XAxesVitaminB5}" YAxes="{Binding YAxesVitaminB5}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColVitaminB6}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesVitaminB6}" XAxes="{Binding XAxesVitaminB6}" YAxes="{Binding YAxesVitaminB6}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColVitaminB12}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesVitaminB12}" XAxes="{Binding XAxesVitaminB12}" YAxes="{Binding YAxesVitaminB12}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColFolate}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesFolate}" XAxes="{Binding XAxesFolate}" YAxes="{Binding YAxesFolate}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColVitaminA}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesVitaminA}" XAxes="{Binding XAxesVitaminA}" YAxes="{Binding YAxesVitaminA}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColVitaminC}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesVitaminC}" XAxes="{Binding XAxesVitaminC}" YAxes="{Binding YAxesVitaminC}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColVitaminD}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesVitaminD}" XAxes="{Binding XAxesVitaminD}" YAxes="{Binding YAxesVitaminD}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColVitaminE}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesVitaminE}" XAxes="{Binding XAxesVitaminE}" YAxes="{Binding YAxesVitaminE}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColVitaminK}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesVitaminK}" XAxes="{Binding XAxesVitaminK}" YAxes="{Binding YAxesVitaminK}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                    </UniformGrid>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ================================================== -->
+            <!-- MINERALS -->
+            <!-- ================================================== -->
+
+            <TabItem Header="Mineralstoffe">
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+
+                    <UniformGrid Columns="2">
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColCalcium}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesCalcium}" XAxes="{Binding XAxesCalcium}" YAxes="{Binding YAxesCalcium}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColCopper}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesCopper}" XAxes="{Binding XAxesCopper}" YAxes="{Binding YAxesCopper}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColIron}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesIron}" XAxes="{Binding XAxesIron}" YAxes="{Binding YAxesIron}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColMagnesium}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesMagnesium}" XAxes="{Binding XAxesMagnesium}" YAxes="{Binding YAxesMagnesium}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColManganese}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesManganese}" XAxes="{Binding XAxesManganese}" YAxes="{Binding YAxesManganese}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColPhosphorus}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesPhosphorus}" XAxes="{Binding XAxesPhosphorus}" YAxes="{Binding YAxesPhosphorus}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColPotassium}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesKalium}" XAxes="{Binding XAxesKalium}" YAxes="{Binding YAxesKalium}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColSelenium}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesSelenium}" XAxes="{Binding XAxesSelenium}" YAxes="{Binding YAxesSelenium}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColSodium}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesNatrium}" XAxes="{Binding XAxesNatrium}" YAxes="{Binding YAxesNatrium}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColZinc}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesZinc}" XAxes="{Binding XAxesZinc}" YAxes="{Binding YAxesZinc}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                    </UniformGrid>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ================================================== -->
+            <!-- CARBOHYDRATES -->
+            <!-- ================================================== -->
+
+            <TabItem Header="Kohlenhydrate">
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+
+                    <UniformGrid Columns="2">
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColCarbs}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesCarbs}" XAxes="{Binding XAxesCarbs}" YAxes="{Binding YAxesCarbs}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColNetCarbs}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesNetCarbs}" XAxes="{Binding XAxesNetCarbs}" YAxes="{Binding YAxesNetCarbs}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColFiber}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesFiber}" XAxes="{Binding XAxesFiber}" YAxes="{Binding YAxesFiber}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColInsolubleFiber}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesInsolubleFiber}" XAxes="{Binding XAxesInsolubleFiber}" YAxes="{Binding YAxesInsolubleFiber}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColSolubleFiber}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesSolubleFiber}" XAxes="{Binding XAxesSolubleFiber}" YAxes="{Binding YAxesSolubleFiber}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColStarch}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesStarch}" XAxes="{Binding XAxesStarch}" YAxes="{Binding YAxesStarch}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColSugars}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesSugars}" XAxes="{Binding XAxesSugars}" YAxes="{Binding YAxesSugars}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColAddedSugars}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesAddedSugars}" XAxes="{Binding XAxesAddedSugars}" YAxes="{Binding YAxesAddedSugars}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                    </UniformGrid>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ================================================== -->
+            <!-- FATS -->
+            <!-- ================================================== -->
+
+            <TabItem Header="Fette &amp; Fettsäuren">
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+
+                    <UniformGrid Columns="2">
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColFat}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesFat}" XAxes="{Binding XAxesFat}" YAxes="{Binding YAxesFat}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColCholesterol}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesCholesterol}" XAxes="{Binding XAxesCholesterol}" YAxes="{Binding YAxesCholesterol}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColMonounsaturated}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesMonounsaturated}" XAxes="{Binding XAxesMonounsaturated}" YAxes="{Binding YAxesMonounsaturated}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColPolyunsaturated}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesPolyunsaturated}" XAxes="{Binding XAxesPolyunsaturated}" YAxes="{Binding YAxesPolyunsaturated}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColSaturated}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesSaturated}" XAxes="{Binding XAxesSaturated}" YAxes="{Binding YAxesSaturated}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColTransFats}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesTransFats}" XAxes="{Binding XAxesTransFats}" YAxes="{Binding YAxesTransFats}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColOmega3}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesOmega3}" XAxes="{Binding XAxesOmega3}" YAxes="{Binding YAxesOmega3}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColALA}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesALA}" XAxes="{Binding XAxesALA}" YAxes="{Binding YAxesALA}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColDHA}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesDHA}" XAxes="{Binding XAxesDHA}" YAxes="{Binding YAxesDHA}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColEPA}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesEPA}" XAxes="{Binding XAxesEPA}" YAxes="{Binding YAxesEPA}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColOmega6}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesOmega6}" XAxes="{Binding XAxesOmega6}" YAxes="{Binding YAxesOmega6}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColAA}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesAA}" XAxes="{Binding XAxesAA}" YAxes="{Binding YAxesAA}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColLA}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesLA}" XAxes="{Binding XAxesLA}" YAxes="{Binding YAxesLA}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                    </UniformGrid>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ================================================== -->
+            <!-- AMINO ACIDS -->
+            <!-- ================================================== -->
+
+            <TabItem Header="Aminosäuren">
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+
+                    <UniformGrid Columns="2">
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColCystine}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesCystine}" XAxes="{Binding XAxesCystine}" YAxes="{Binding YAxesCystine}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColHistidine}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesHistidine}" XAxes="{Binding XAxesHistidine}" YAxes="{Binding YAxesHistidine}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColIsoleucine}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesIsoleucine}" XAxes="{Binding XAxesIsoleucine}" YAxes="{Binding YAxesIsoleucine}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColLeucine}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesLeucine}" XAxes="{Binding XAxesLeucine}" YAxes="{Binding YAxesLeucine}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColLysine}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesLysine}" XAxes="{Binding XAxesLysine}" YAxes="{Binding YAxesLysine}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColMethionine}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesMethionine}" XAxes="{Binding XAxesMethionine}" YAxes="{Binding YAxesMethionine}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColPhenylalanine}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesPhenylalanine}" XAxes="{Binding XAxesPhenylalanine}" YAxes="{Binding YAxesPhenylalanine}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColProtein}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesProtein}" XAxes="{Binding XAxesProtein}" YAxes="{Binding YAxesProtein}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColThreonine}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesThreonine}" XAxes="{Binding XAxesThreonine}" YAxes="{Binding YAxesThreonine}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColTryptophan}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesTryptophan}" XAxes="{Binding XAxesTryptophan}" YAxes="{Binding YAxesTryptophan}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColTyrosine}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesTyrosine}" XAxes="{Binding XAxesTyrosine}" YAxes="{Binding YAxesTyrosine}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CronometerChartCardStyle}">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="{loc:Translate ColValine}" Style="{StaticResource CronometerChartTitleStyle}"/>
+                                <lvc:CartesianChart Series="{Binding SeriesValine}" XAxes="{Binding XAxesValine}" YAxes="{Binding YAxesValine}" Style="{StaticResource CronometerChartStyle}"/>
+                            </DockPanel>
+                        </Border>
+
+                    </UniformGrid>
+                </ScrollViewer>
+            </TabItem>
+
+        </TabControl>
+
+    </Grid>
+</Page>

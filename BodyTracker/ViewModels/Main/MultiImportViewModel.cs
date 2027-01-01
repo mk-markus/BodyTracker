@@ -27,13 +27,6 @@ namespace BodyTracker.ViewModels
         private readonly DatabaseService databaseService;
 
         /// <summary>
-        /// A private, read-only reference to the primary application window instance.
-        /// </summary>
-        /// <remarks>Provides direct access to window operations, navigation elements, or parent UI contexts from dependent components.</remarks>
-        private readonly MainWindow mainWindow;
-
-
-        /// <summary>
         /// Gets or sets the currently active view or page displayed within the import navigation container.
         /// </summary>
         /// <remarks>Bound to the UI content presenter to dynamically switch between different import sub-pages.</remarks>

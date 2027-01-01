@@ -624,7 +624,7 @@ namespace BodyTracker.Services
 
             return new ChartResult { Series = series, XAxis = XAxis, YAxis = YAxes };
         }
-        
+
         /// <summary>
         /// Generates and configures chart series, X-axis, and Y-axes for body bodyMeasurement data visualization.
         /// </summary>
@@ -2519,13 +2519,13 @@ namespace BodyTracker.Services
                     GeometrySize = geometrySize,
                     DateSelector = x => x.CreateTime,
                     ValueSelector = x => x.VitaminA,
-           
+
                 }
             };
 
             var series = ChartSeriesBuilder.CreateSeries(data, chartDefinitions, loessFraction).ToArray();
             var xAxis = new ICartesianAxis[] { new DateTimeAxis(TimeSpan.FromDays(1), date => date.ToString("dd.MM.yy")) };
-            var yAxes = new[] { ChartAxisBuilder.Create(new ChartYAxisModel { Name = "µg", MinLimit = min, MaxLimit = max, MinStep=0.000001, Format= "0.00000" }) };
+            var yAxes = new[] { ChartAxisBuilder.Create(new ChartYAxisModel { Name = "µg", MinLimit = min, MaxLimit = max, MinStep = 0.000001, Format = "0.00000" }) };
 
             return new ChartResult { Series = series, XAxis = xAxis, YAxis = yAxes };
         }
@@ -3784,7 +3784,117 @@ namespace BodyTracker.Services
 
         #endregion
 
+        #region Cronometer Nutrition Chart Templates
 
+        /// <summary>
+        /// Creates a cartesian chart configuration for a specified Cronometer
+        /// nutrition metric within a selected date range.
+        /// </summary>
+        /// <param name="startDate">The start date of the chart period.</param>
+        /// <param name="endDate">The end date of the chart period.</param>
+        /// <param name="data">The Cronometer nutrition records.</param>
+        /// <param name="name">The name of the nutritional metric.</param>
+        /// <param name="unit">The measurement unit.</param>
+        /// <param name="color">The color of the chart series.</param>
+        /// <param name="valueSelector">The selector for the nutritional value.</param>
+        /// <param name="isTrendLineLegendVisible">Whether the trend is visible in the legend.</param>
+        /// <param name="strokeThickness">The series stroke thickness.</param>
+        /// <param name="geometrySize">The data point geometry size.</param>
+        /// <param name="loessFraction">The LOESS smoothing fraction.</param>
+        /// <param name="showValues">Whether the measurement series is visible.</param>
+        /// <param name="showTrend">Whether the trend line is visible.</param>
+        /// <returns>A configured chart result.</returns>
+        public static ChartResult CreateCronometerNutritionChart(
+            DateTime startDate,
+            DateTime endDate,
+            List<CronometerFoodNutritionEntryModel> data,
+            string name,
+            string unit,
+            SKColor color,
+            Func<CronometerFoodNutritionEntryModel, double?> valueSelector,
+            bool isTrendLineLegendVisible,
+            float strokeThickness,
+            float geometrySize,
+            double loessFraction,
+            bool showValues,
+            bool showTrend)
+        {
+            var source = data
+                .Where(x =>
+                    x.Date.Date >= startDate.Date &&
+                    x.Date.Date <= endDate.Date)
+                .OrderBy(x => x.Date)
+                .ToList();
+
+            var values = source
+                .Select(valueSelector)
+                .Where(x => x.HasValue && double.IsFinite(x.Value))
+                .Select(x => x!.Value)
+                .ToList();
+
+            double min = values.Count > 0 ? values.Min() : 0;
+            double max = values.Count > 0 ? values.Max() : 100;
+
+            // Add padding to the Y-axis.
+            double range = max - min;
+
+            if (range <= 0)
+                range = Math.Max(Math.Abs(max) * 0.1, 1);
+
+            double padding = range * 0.05;
+
+            min = Math.Min(0, min - padding);
+            max += padding;
+
+            var chartDefinitions = new[]
+            {
+                new ChartSeriesModel<CronometerFoodNutritionEntryModel>
+                {
+                    Name = name,
+                    TrendName = $"{name} Trend",
+                    Color = color,
+                    YAxisIndex = 0,
+                    IsVisible = showValues,
+                    ShowTrend = showTrend,
+                    IsTrendLineVisible = isTrendLineLegendVisible,
+                    StrokeThickness = strokeThickness,
+                    GeometrySize = geometrySize,
+                    DateSelector = x => x.Date,
+                    ValueSelector = valueSelector
+                }
+            };
+
+            var series = ChartSeriesBuilder
+                .CreateSeries(source, chartDefinitions, loessFraction)
+                .ToArray();
+
+            var xAxis = new ICartesianAxis[]
+            {
+                new DateTimeAxis(
+                    TimeSpan.FromDays(1),
+                    date => date.ToString("dd.MM.yy"))
+            };
+
+            var yAxes = new[]
+            {
+                ChartAxisBuilder.Create(
+                    new ChartYAxisModel
+                    {
+                        Name = unit,
+                        MinLimit = min,
+                        MaxLimit = max
+                    })
+            };
+
+            return new ChartResult
+            {
+                Series = series,
+                XAxis = xAxis,
+                YAxis = yAxes
+            };
+        }
+
+        #endregion
 
 
 

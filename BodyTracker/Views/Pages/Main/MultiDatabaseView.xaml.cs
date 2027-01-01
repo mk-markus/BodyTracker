@@ -37,7 +37,8 @@ namespace BodyTracker.Views.Pages.Main
         private readonly DatabaseService databaseService;
 
         /// <summary>
-        /// 
+        /// A private, read-only reference to the <see cref="MultiDatabaseViewModel"/> 
+        /// that handles the business logic and state for the multi-database view.
         /// </summary>
         private readonly MultiDatabaseViewModel multiDatabaseViewModel;
 

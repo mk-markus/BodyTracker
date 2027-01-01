@@ -40,7 +40,7 @@
 
                 </RadioButton>
 
-                <!-- ================= SHOW DATABASE ENTRIES SAMSUNG FOOD INTAKE ================= -->
+                <!-- ================= SHOW DATABASE ENTRIES Cronometer FOOD INTAKE ================= -->
                 <RadioButton Style="{StaticResource NavButtonTabStyle}"
                           Command="{Binding CommandShowFoodIntakeEntryView}"
                           GroupName="ImportSelection"
@@ -53,7 +53,7 @@
                 </RadioButton>
 
                 <!-- ================= SHOW DATABASE ENTRIES SAMSUNG FOOD INFO ================= -->
-                <RadioButton Style="{StaticResource NavButtonTabStyle}"
+                <!--<RadioButton Style="{StaticResource NavButtonTabStyle}"
                           Command="{Binding CommandShowFoodInfoEntryView}"
                           GroupName="ImportSelection"
                           IsChecked="False"
@@ -62,7 +62,7 @@
                     <TextBlock Text="{loc:Translate NavFoodInfo}"
                             Style="{DynamicResource TextBlockNavButtonTabTitle}"/>
 
-                </RadioButton>
+                </RadioButton>-->
 
                 <!-- ================= SHOW DATABASE ENTRIES SAMSUNG DAILY STEP ================= -->
                 <RadioButton Style="{StaticResource NavButtonTabStyle}" 

@@ -23,6 +23,10 @@ namespace BodyTracker.Views.Pages
         /// </summary>
         private CronometerEntryImportViewModel cronometerFoodImportVM;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CronometerEntryImportView"/> class.
+        /// </summary>
+        /// <param name="db">The database service instance used for data access operations.</param>
         public CronometerEntryImportView(DatabaseService db)
         {
             InitializeComponent();
